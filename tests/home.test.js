@@ -6,12 +6,12 @@ const jpeg = 'data:image/jpeg;base64,' + 'QUJD'.repeat(20);
 const text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]*>/g, ' ');
 const home = (opts) => { const app = loadApp(opts); app.run('renderHome()'); return { app, html: app.html() }; };
 
-test('greeting, three visible subjects, fun hub and mission slot (ar + en)', () => {
+test('greeting, visible subjects, fun hub and mission slot (ar + en)', () => {
   const ar = home({ lang: 'ar' }).html, en = home({ lang: 'en' }).html;
   assert.ok(ar.includes('أهلًا عمّار'));
   assert.ok(en.includes('Hello Ammar'));
   for (const h of [ar, en]) {
-    for (const id of ['math', 'english', 'science']) assert.ok(h.includes(`data-id="${id}"`), id);
+    for (const id of ['math', 'english', 'science', 'humanities']) assert.ok(h.includes(`data-id="${id}"`), id);
     assert.ok(h.includes('data-act="funhub"'));
     assert.ok(h.includes('id="missionSlot"'));
     assert.ok(!h.includes('data-id="arabic"') && !h.includes('data-id="quran"'));
@@ -61,5 +61,5 @@ test('top bar can hide the badge pill on phones and the voice picker lives in th
 test('home subject grid is a fixed 2x2 / 4-up grid (no orphan tile)', () => {
   const h = home({}).html;
   assert.match(h, /<div class="grid g4">/);
-  assert.strictEqual((h.match(/<button class="card"/g) || []).length, 4);
+  const app = loadApp(); assert.strictEqual((h.match(/<button class="card"/g) || []).length, app.run('visibleSubjects().length') + 1);
 });

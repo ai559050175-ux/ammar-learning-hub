@@ -1,80 +1,21 @@
 /* ===================== WEAK-SPOT MISSIONS (from the school quiz feedback) ===================== */
-/* four new practice groups:  props (science) · wthr (science) · punct (English) · mfocus (math) */
+/* four new practice groups:  props (science) · punct (English) · mfocus (math) */
 const FOCUSG=[
  {id:'props',icon:'🧪',c:'#2ec27e',c2:'#14935a',name:{ar:'خصائص المواد',en:'Material Properties'},game:{ar:'مختبر الخصائص: يتمدّد · ينثني · مانع للماء',en:'Properties Lab: stretchy · bendy · waterproof'}},
- {id:'wthr',icon:'🌦️',c:'#3aa9ff',c2:'#1f6fd0',name:{ar:'الطقس والنباتات',en:'Weather & Plants'},game:{ar:'الطقس والشمس وماذا نلبس وماذا تعطينا النباتات',en:'Weather, sun, clothes & what plants give'}},
  {id:'punct',icon:'✍️',c:'#a66cff',c2:'#7b3fe4',name:{ar:'الجمل وعلامات الترقيم',en:'Sentences & Punctuation'},game:{ar:'ورشة كتابة الجمل',en:'Sentence Workshop'}},
  {id:'mfocus',icon:'🧮',c:'#4d9bff',c2:'#2f6fe0',name:{ar:'فردي/زوجي وأطول/أقصر',en:'Odd/Even & Length'},game:{ar:'تحدّي الزوجي والفردي والطول',en:'Odd/Even & Length Challenge'}}
 ];
 ALLS.push(...FOCUSG,MISSION);
-const GROUPS={science:['science','body','mats','mspell','mfun','props','wthr'],english:['english','punct'],math:['math','mfocus']};
+const GROUPS={science:['science','body','mats','mspell','mfun','props'],humanities:['humanities'],english:['english','punct'],math:['math','mfocus']};
 function togsFor(id){
- if(GROUPS.science.includes(id))return [['science','🔬',L('مختبر العلوم','Science Lab')],['body','🧒',L('جسم الإنسان','Human Body')],['mats','🧱',L('مراجعة المواد','Materials')],['props','🧪',L('الخصائص','Properties')],['wthr','🌦️',L('الطقس والنباتات','Weather & Plants')],['mspell','✍️',L('تهجئة','Spelling')],['mfun','🎲',L('ألعاب','Games')]];
+ if(GROUPS.science.includes(id))return [['science','🔬',L('مختبر العلوم','Science Lab')],['body','🧒',L('جسم الإنسان','Human Body')],['mats','🧱',L('مراجعة المواد','Materials')],['props','🧪',L('الخصائص','Properties')],['mspell','✍️',L('تهجئة','Spelling')],['mfun','🎲',L('ألعاب','Games')]];
  if(GROUPS.english.includes(id))return [['english','🔤',L('الفونيكس والكلمات','Phonics & Words')],['punct','✍️',L('الجمل وعلامات الترقيم','Sentences & Punctuation')]];
  if(GROUPS.math.includes(id))return [['math','🚀',L('الأعداد والجمع والطرح','Numbers & Operations')],['mfocus','🧮',L('فردي/زوجي وأطول/أقصر','Odd/Even & Length')]];
  return []}
 const TIPS={
  props:{ar:'💡 جرّب بيدك في البيت: اشدّ رباطًا مطّاطيًّا، اثنِ مشبك ورق، وصبّ ماءً على إسفنجة وعلى كيس بلاستيك.',en:'💡 Try it at home: stretch a rubber band, bend a paper clip, and pour water on a sponge and on a plastic bag.'},
- wthr:{ar:'💡 كل صباح اسأله: ما طقس اليوم؟ ماذا نلبس؟ وما الذي في طبقنا يأتي من نبات؟',en:'💡 Each morning ask: what is the weather today? What do we wear? Which food on our plate comes from a plant?'},
  punct:{ar:'💡 كل جملة تبدأ بحرف كبير وتنتهي بعلامة: نقطة (.) أو استفهام (؟) أو تعجّب (!). اكتب جملة واحدة كل يوم.',en:'💡 Every sentence starts with a capital letter and ends with a mark: . or ? or !  Write one sentence every day.'},
  mfocus:{ar:'💡 جرّب: ضع ١٣ مكعّبًا في أزواج — هل بقي واحد وحده؟ وقارن طول قلمين بوضع بدايتهما على نفس الخط.',en:'💡 Try it: put 13 cubes in pairs — is one left alone? Compare two pencils by starting both at the same line.'}};
-
-/* ----- Weather & plants ----- */
-const WN={sunny:['☀️','مشمس','Sunny'],rainy:['🌧️','ممطر','Rainy'],windy:['💨','عاصف','Windy'],cloudy:['☁️','غائم','Cloudy'],snowy:['❄️','ثلجي','Snowy']};
-const CL={
- sunny:[['👒','قبّعة شمس','Sun hat'],['🕶️','نظّارة شمس','Sunglasses'],['🩳','شورت','Shorts'],['🩴','صندل','Sandals'],['👕','تيشيرت','T-shirt']],
- rainy:[['☂️','مظلّة','Umbrella'],['🥾','حذاء مطر','Wellies'],['🧥','معطف مطر','Raincoat']],
- snowy:[['🧣','وشاح','Scarf'],['🧤','قفّازات','Gloves'],['👢','حذاء ثلج','Snow boots'],['🧦','جوارب دافئة','Warm socks']]};
-const wthName=k=>WN[k][2].toLowerCase();
-function wname(){const k=pick(Object.keys(WN)),ds=sample(Object.keys(WN).filter(x=>x!==k),3);
- return{key:'wnm:'+k,title:{ar:'ما هذا الطقس؟',en:'What is the weather?'},visual:`<div class="em">${WN[k][0]}</div>`,choices:shuffle([k,...ds]).map(x=>ch(()=>dualHTML(WN[x][1]+'|'+WN[x][2]),x===k)),cols:2}}
-function wcloth(){const w=pick(['sunny','rainy','snowy']),no=['sunny','rainy','snowy'].filter(x=>x!==w).flatMap(x=>CL[x]);
- return dyn('wcl:',`الجوّ ${WN[w][1]}. ماذا نلبس أو نأخذ معنا؟`,`It is ${wthName(w)}. What should we wear or take?`,CL[w],no,WN[w][0])}
-function wrevc(){const w=pick(['sunny','rainy','snowy']),it=pick(CL[w]),ds=['sunny','rainy','snowy'].filter(x=>x!==w);
- return{key:'wrc:'+it[2],title:{ar:`متى نستعمل أو نلبس: ${it[1]}؟`,en:`When do we use or wear: ${it[2].toLowerCase()}?`},visual:`<div class="em">${it[0]}</div><div class="vname">${dualHTML(it[1]+'|'+it[2])}</div>`,choices:shuffle([w,...ds]).map(x=>ch(()=>`<span class="ic">${WN[x][0]}</span>${dualHTML(WN[x][1]+'|'+WN[x][2])}`,x===w)),cols:3}}
-function wnot(){const snow=Math.random()<.5,bad=snow?CL.sunny:[CL.sunny[0],CL.sunny[1],CL.sunny[3]],good=snow?CL.snowy:CL.rainy,a=pick(bad);
- return{key:'wno:'+(snow?'s':'r')+a[2],title:snow?{ar:'أيّ شيء لا يناسب يومًا ثلجيًّا؟',en:'Which one is NOT good for a snowy day?'}:{ar:'أيّ شيء لا يناسب يومًا ممطرًا؟',en:'Which one is NOT good for a rainy day?'},visual:`<div class="em">${snow?'❄️':'🌧️'}</div>`,
-  choices:shuffle([[a,true],...sample(good,3).map(x=>[x,false])]).map(([x,ok])=>ch(()=>`<span class="ic">${x[0]}</span>${dualHTML(x[1]+'|'+x[2])}`,ok)),cols:2}}
-const WSUN=[
- ['☀️','ماذا تعطينا الشمس؟','What does the sun give us?','ضوءًا وحرارة|Light and heat',['ماءً وثلجًا|Water and snow','صوتًا عاليًا|Loud noise','أوراقًا|Leaves']],
- ['👕','لماذا تجفّ الملابس المبلّلة بسرعة تحت الشمس؟','Why do wet clothes dry quickly in the sun?','لأن الشمس تسخّنها|Because the sun warms them',['لأن المطر يغسلها|Because rain washes them','لأن الثلج يلمسها|Because snow touches them','لا سبب|No reason']],
- ['🌻','ماذا يحتاج النبات من الشمس لكي ينمو؟','What does a plant need from the sun to grow?','الضوء|Light',['الثلج|Snow','الصوت|Sound','الظلام|Darkness']],
- ['🧴','لماذا نضع واقي الشمس ونلبس قبّعة في يوم مشمس؟','Why do we wear sun cream and a hat on a sunny day?','لنحمي بشرتنا من الشمس|To protect our skin from the sun',['لنشعر بالبرد|To feel cold','لنصبح ثلجًا|To turn into snow','لنبلّل ملابسنا|To get our clothes wet']],
- ['🏖️','من أين تأتي الحرارة في يوم مشمس؟','Where does the heat come from on a sunny day?','من الشمس|From the sun',['من القمر|From the moon','من الثلج|From the snow','من الغيوم|From the clouds']],
- ['🌡️','كيف يكون الجوّ عادةً في الصيف؟','What is the weather usually like in summer?','حارًّا ومشمسًا|Hot and sunny',['باردًا وثلجيًّا|Cold and snowy','متجمّدًا|Freezing','ثلجيًّا|Full of snow']],
- ['🌞','متى نرى الشمس في السماء؟','When can we see the sun in the sky?','في النهار|In the daytime',['في منتصف الليل|At midnight','تحت الأرض|Under the ground','داخل الثلاجة|In the fridge']]
-];
-const WSC=[
- ['🪁','ماذا نطيّر في يوم عاصف؟','What can we fly on a windy day?','طائرة ورقية|A kite',['رجل ثلج|A snowman','قلعة رمل|A sandcastle','سمكة|A fish']],
- ['☔','في أيّ طقس نحتاج مظلّة؟','In which weather do we need an umbrella?','ممطر|Rainy',['مشمس|Sunny','صافٍ|Clear sky','حارّ جدًّا|Very hot']],
- ['☁️','السماء رمادية ولا يسقط مطر. ما الطقس؟','The sky is grey and no rain is falling. What is the weather?','غائم|Cloudy',['مشمس|Sunny','ثلجي|Snowy','ممطر|Rainy']],
- ['⛄','في أيّ طقس نصنع رجل الثلج؟','In which weather can we build a snowman?','ثلجي|Snowy',['حارّ|Hot','ممطر|Rainy','مشمس وحارّ|Hot and sunny']],
- ['🌈','ماذا نرى عندما تجتمع الشمس والمطر؟','What do we see when sun and rain come together?','قوس قزح|A rainbow',['ثلج|Snow','رعد|Thunder','ضباب|Fog']],
- ['🍃','أوراق الشجر تتحرّك والريح تهبّ بقوّة. ما الطقس؟','Leaves are moving and the wind blows hard. What is the weather?','عاصف|Windy',['ثلجي|Snowy','مشمس|Sunny','غائم|Cloudy']]
-];
-const wsun=()=>qFromEntry('wsu:',pick(WSUN)),wsc=()=>qFromEntry('wsc:',pick(WSC));
-const PLANT=[['🍎','تفّاح','Apples'],['🥕','جزر','Carrots'],['🍞','خبز (من القمح)','Bread (from wheat)'],['👕','قميص قطني','Cotton T-shirt'],['📄','ورق','Paper'],['🪵','خشب','Wood'],['💐','زهور','Flowers']];
-const NOTPLANT=[['🥛','حليب','Milk'],['🥚','بيض','Eggs'],['🔑','مفتاح معدني','Metal key'],['🧸','لعبة بلاستيك','Plastic toy'],['🥩','لحم','Meat'],['🐟','سمك','Fish']];
-const wplant=()=>dyn('wpl:','أيّ هذه الأشياء يأتي من النباتات؟','Which of these comes from plants?',PLANT,NOTPLANT,'🌱');
-const wnotp=()=>dyn('wnp:','أيّ هذه الأشياء لا يأتي من النباتات؟','Which of these does NOT come from plants?',NOTPLANT,PLANT,'🚫');
-const WPG=[
- ['🍎','شجرة التفّاح تعطينا…','An apple tree gives us…','فاكهة|Fruit',['حجارة|Stones','حليبًا|Milk','معدنًا|Metal']],
- ['🌳','ماذا تعطينا الأشجار في يوم حارّ؟','What do trees give us on a hot day?','ظلًّا|Shade',['ثلجًا|Snow','مطرًا|Rain','نارًا|Fire']],
- ['🌾','ماذا نصنع من القمح؟','What do we make from wheat?','خبزًا|Bread',['حليبًا|Milk','بلاستيكًا|Plastic','زجاجًا|Glass']],
- ['🌬️','ماذا تعطينا النباتات لنتنفّسه؟','What do plants give us to breathe?','هواءً نقيًّا (أكسجين)|Fresh air (oxygen)',['دخانًا|Smoke','غبارًا|Dust','ثلجًا|Snow']],
- ['🌳','ماذا نحصل عليه من جذع الشجرة؟','What do we get from the trunk of a tree?','خشبًا|Wood',['حليبًا|Milk','زجاجًا|Glass','حديدًا|Iron']],
- ['🥕','أين ينمو الجزر؟','Where do carrots grow?','تحت التراب|Under the ground',['في السماء|In the sky','في البحر|In the sea','على الجدار|On a wall']],
- ['🌻','ماذا تعطينا زهرة دوّار الشمس؟','What do sunflowers give us?','بذورًا وزيتًا|Seeds and oil',['حليبًا|Milk','ثلجًا|Snow','صوفًا|Wool']],
- ['🌿','ماذا تعطينا النباتات للحيوانات؟','What do plants give to animals?','طعامًا ومأوًى|Food and homes',['ثلجًا|Snow','معدنًا|Metal','كهرباء|Electricity']],
- ['🌱','ماذا نصنع من نبات القطن؟','What do we make from the cotton plant?','ملابس|Clothes',['زجاجًا|Glass','حجارة|Stones','بلاستيكًا|Plastic']]
-];
-const wpg=()=>qFromEntry('wpg:',pick(WPG));
-GEN.wthr=[null,
- ()=>pick([wname,wsun,wsun,wsc,wsc])(),
- ()=>pick([wcloth,wcloth,wrevc,wnot])(),
- ()=>pick([wplant,wnotp,wpg,wpg])(),
- ()=>pick([wname,wsun,wsc,wcloth,wrevc,wnot,wplant,wnotp,wpg])()];
-LVD.wthr=[{ar:'أنواع الطقس وفائدة الشمس',en:'Weather types & what the sun is for'},{ar:'ماذا نلبس في كل طقس؟',en:'What do we wear in each weather?'},{ar:'ماذا تعطينا النباتات؟',en:'What do plants give us?'},{ar:'تحدٍّ مخلوط',en:'Mixed challenge'}];
 
 /* ----- Sentences & punctuation ----- */
 const PS=[['The cat sat on the mat','🐱'],['I can see a red bus','🚌'],['We go to school','🏫'],['The sun is hot','☀️'],['My dog likes to run','🐶'],['Mum has a big hat','👒'],['I like to eat apples','🍎'],['The bird can fly','🐦'],['We play in the park','🛝'],['Dad drives a blue car','🚗'],['Ammar has a new bike','🚲']];
@@ -150,13 +91,13 @@ LVD.mfocus=[{ar:'فردي وزوجي بالأزواج واختيار العدد'
 
 /* ----- parent report wiring ----- */
 const OEL='فردي وزوجي|Odd and even',LNL='أطول وأقصر|Longer and shorter';
-const TP={wthr:{wnm:'أسماء الطقس|Weather names',wsu:'فائدة الشمس|What the sun is for',wsc:'الطقس والنشاطات|Weather facts',wcl:'ماذا نلبس في كل طقس|What to wear in each weather',wrc:'ماذا نلبس في كل طقس|What to wear in each weather',wno:'ماذا نلبس في كل طقس|What to wear in each weather',wpl:'ماذا تعطينا النباتات|What plants give us',wnp:'ماذا تعطينا النباتات|What plants give us',wpg:'ماذا تعطينا النباتات|What plants give us'},
+const TP={
  punct:{pen:'علامة نهاية الجملة (. ? !)|End mark of a sentence (. ? !)',pco:'الحرف الكبير وعلامة النهاية|Capital letter and end mark',pca:'الحرف الكبير للأسماء وI|Capital letters for names and I',pki:'جملة سؤال أم خبر|Question or telling sentence',pbu:'كتابة الجملة بترتيب صحيح|Building a sentence'},
  mfocus:{oe1:OEL,oe2:OEL,oe3:OEL,oe4:OEL,oe5:OEL,ln1:LNL,ln2:LNL,ln3:LNL,ln4:LNL,ln5:'ترتيب الأشياء بالطول|Ordering by length'}};
-Object.assign(TOPIC,TP);Object.assign(SUBGRP,{props:'science',wthr:'science',punct:'english',mfocus:'math'});
+Object.assign(TOPIC,TP);Object.assign(SUBGRP,{props:'science',humanities:'humanities',punct:'english',mfocus:'math'});
 const FOCUS=[
  {id:'props',ic:'🔬',mark:'Science 19/30',ar:'خصائص المواد: يتمدّد · ينثني · مانع للماء',en:'Material properties: stretchy · bendy · waterproof'},
- {id:'wthr',ic:'🌦️',mark:'Humanities 14/20',ar:'الطقس · فائدة الشمس · ماذا نلبس · ماذا تعطينا النباتات',en:'Weather · what the sun is for · what to wear · what plants give'},
+ {id:'humanities',ic:'🌍',mark:'Humanities 14/20',ar:'الأسرة · الهواء · الماء · الطقس · الصخور · التربة · رموز الإمارات',en:'Family · air · water · weather · rocks · soil · UAE symbols'},
  {id:'punct',ic:'✍️',mark:'English 17/20',ar:'كتابة الجمل وعلامات الترقيم',en:'Writing sentences & punctuation marks'},
  {id:'mfocus',ic:'🧮',mark:'Math 17/20',ar:'فردي وزوجي · أطول وأقصر',en:'Odd & even · longer & shorter'}];
 function focusCard(){const st=Object.values(state.stats||{});

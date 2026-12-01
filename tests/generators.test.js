@@ -62,7 +62,7 @@ test('rounds contain distinct keys', () => {
 
 test('new focus groups map every key to a topic', () => {
   const fails = new Set();
-  for (const id of ['props', 'wthr', 'punct', 'mfocus']) for (let l = 1; l <= 4; l++) for (let i = 0; i < DRAWS; i++) {
+  for (const id of ['props', 'humanities', 'punct', 'mfocus']) for (let l = 1; l <= 4; l++) for (let i = 0; i < DRAWS; i++) {
     const k = app.run(`GEN['${id}'][${l}]().key`).split(':')[0];
     if (!app.run(`!!(TOPIC['${id}']&&TOPIC['${id}']['${k}'])`)) fails.add(`${id}: ${k}`);
   }

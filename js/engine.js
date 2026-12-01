@@ -84,6 +84,7 @@ const SUBJ=[
  {id:'math',icon:'🚀',c:'#4d9bff',c2:'#2f6fe0',name:{ar:'الرياضيات',en:'Math'},game:{ar:'صاروخ الأرقام',en:'Number Rocket'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1 syllabus'}},
  {id:'english',icon:'🔤',c:'#a66cff',c2:'#7b3fe4',name:{ar:'اللغة الإنجليزية',en:'English'},game:{ar:'مغامرة الأصوات والكلمات',en:'Phonics & Words Quest'},sub:{ar:'الفونيكس والكلمات الصعبة',en:'Phonics & Tricky Words'}},
  {id:'science',icon:'🔬',c:'#2ec27e',c2:'#14935a',name:{ar:'العلوم',en:'Science'},game:{ar:'مختبر العلوم',en:'Science Lab'},sub:{ar:'الصف الأول (بريطانيا Year 1)',en:'UK Year 1'}},
+ {id:'humanities',icon:'🌍',c:'#3aa9ff',c2:'#1f6fd0',name:{ar:'الدراسات الاجتماعية',en:'Humanities'},game:{ar:'رحلة الاستكشاف',en:'Explorer Trail'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},
  {id:'arabic',icon:'🚂',c:'#ff9f43',c2:'#e8741a',name:{ar:'اللغة العربية',en:'Arabic'},game:{ar:'قطار الحروف واللغويات',en:'Arabic Train'},sub:{ar:'الصف الأول (مصر والإمارات)',en:'Egypt & UAE Grade 1'}},
  {id:'quran',icon:'🌉',c:'#1fb5a8',c2:'#0d7f87',name:{ar:'القرآن الكريم',en:'Quran'},game:{ar:'جسر الآيات',en:'Verse Bridge'},sub:{ar:'من جزء عمّ',en:'Juz’ Amma'}}
 ];
@@ -93,6 +94,7 @@ const LVD={
  english:[{ar:'sh · ch · th',en:'Digraphs sh · ch · th'},{ar:'ai · ee · oa · igh',en:'Vowel teams ai · ee · oa · igh'},{ar:'الكلمات الصعبة',en:'Tricky words'},{ar:'أكمل النمط الصوتي',en:'Complete the phonics pattern'}],
  science:[{ar:'ماذا تأكل الحيوانات؟',en:'What animals eat'},{ar:'المواد من حولنا',en:'Everyday materials'},{ar:'الفصول والطقس والنباتات',en:'Seasons, weather & parts'},{ar:'أفضل اختيار ولماذا؟',en:'Best choice & why?'}],
  arabic:[{ar:'الفتحة والكسرة والضمة',en:'Short vowels'},{ar:'المدود: ا و ي',en:'Long vowels (madd)'},{ar:'هذا / هذه والحروف المتشابهة',en:'Hatha / hathihi & similar letters'},{ar:'الحرف الناقص والمقاطع',en:'Missing letters & syllables'}],
+ humanities:[{ar:'أسرتي والهواء',en:'My family & air'},{ar:'الماء والطقس',en:'Water & weather'},{ar:'الصخور والتربة',en:'Rocks & soil'},{ar:'رموز الإمارات والشيخ راشد والتسوّق',en:'UAE symbols, Sheikh Rashid & shopping'}],
  quran:[{ar:'سور قصيرة جدًّا',en:'Very short surahs'},{ar:'سور قصيرة متوسطة',en:'Medium-short surahs'},{ar:'سور إضافية',en:'More surahs'},{ar:'أيّ سورة؟ وتمّم الآية',en:'Which surah? · Next verse'}]
 };
 const ROUND_LEN=(s,l)=>s==='quran'?5:(s==='mats'&&l===4)?10:6;

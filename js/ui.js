@@ -103,7 +103,7 @@ const TOPIC={
  mats:{m1:'خامة الشيء|Material of an object',mo:'شيء أم خامة|Object or material',mt:'خصائص الخامات|Properties of materials',ms:'ماصّ أم مانع للماء|Absorbent or waterproof',mm:'توصيل الشيء بخاصيته|Matching object and property',mp:'وصف الشيء|Describing words'},
  mspell:{sp:'تهجئة كلمات المواد|Spelling material words'},
  mfun:{tf:'صح أم خطأ|True or false',rm:'ألغاز: أنا مين؟|Riddles',lp:'اسمع واختر الصورة|Listen and pick',od:'الغريب بين المواد|Odd one out'}};
-const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',arabic:'arabic',quran:'quran'};
+const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',humanities:'humanities',phonics:'phonics',pshe:'pshe',arabic:'arabic',quran:'quran'};
 const cleanT=h=>String(typeof h==='function'?h():h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const subj=q.msubj||S.subj,lvl=q.mlvl||S.lvl,t=topicOf(subj,q);
  state.stats=state.stats||{};const id=subj+'|'+lvl+'|'+t.en,o=state.stats[id]=state.stats[id]||{s:subj,l:lvl,ar:t.ar,en:t.en,n:0,w:0};o.n++;if(S.tries>0)o.w++;
@@ -137,7 +137,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const tot=st.reduce((a,o)=>a+o.n,0),wr=st.reduce((a,o)=>a+o.w,0),acc=tot?Math.round((tot-wr)/tot*100):0;
  const head=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>📊 ${L('تقرير للأهل','Parent report')}</h2><button class="btn mini rp-print" data-act="rprint">🖨️ ${L('طباعة','Print')}</button></div>`;
  if(!tot){app().innerHTML=head+focusCard()+reportCardsHTML()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
- const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
+ const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),humanities:L('الدراسات','Humanities'),phonics:L('الفونيكس والقراءة','Phonics & Reading'),pshe:L('PSHE','PSHE'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
  const grp=Object.keys(SUBGRP).reduce((m,k)=>(m[SUBGRP[k]]=1,m),{}),groups=Object.keys(grp);
  const bySub=groups.map(g=>{const a=st.filter(o=>SUBGRP[o.s]===g),n=a.reduce((x,o)=>x+o.n,0),w=a.reduce((x,o)=>x+o.w,0);return{g,n,w,acc:n?Math.round((n-w)/n*100):null}}).filter(x=>x.n);
  // merge the same topic across levels

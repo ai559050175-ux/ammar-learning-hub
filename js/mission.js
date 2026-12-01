@@ -11,7 +11,7 @@ function srsRecord(subj,lvl,q,firstTry,today){const t=topicOf(subj,q);state.srs=
 function srsDue(today){return Object.values(state.srs||{}).filter(e=>e.due<=today).sort((a,b)=>a.due-b.due||a.box-b.box||b.miss-a.miss)}
 
 /* ---------- daily mission builder ---------- */
-const MISSION_DEFAULTS=[['props',1],['wthr',1],['punct',1],['mfocus',1],['props',2],['wthr',2],['punct',2],['mfocus',2]];
+const MISSION_DEFAULTS=[['props',1],['humanities',1],['punct',1],['mfocus',1],['props',2],['humanities',2],['punct',2],['mfocus',2]];
 const visibleIds=()=>ENABLED_SUBJECTS.flatMap(id=>GROUPS[id]||[id]);
 const hasGen=(s,l)=>!!(GEN[s]&&typeof GEN[s][l]==='function');
 function missionCandidates(today){const vis=new Set(visibleIds());
@@ -47,7 +47,7 @@ const QUIZZES=[
  {id:'math',ar:'الرياضيات',en:'Math',max:20,school:17,pools:[['math',1],['math',2],['math',3],['math',4],['mfocus',1],['mfocus',2],['mfocus',3],['mfocus',4]]},
  {id:'english',ar:'الإنجليزي',en:'English',max:20,school:17,pools:[['english',1],['english',2],['english',3],['english',4],['punct',1],['punct',2],['punct',4]]},
  {id:'science',ar:'العلوم',en:'Science',max:30,school:19,pools:[['science',1],['science',2],['science',3],['science',4],['props',1],['props',2],['props',3],['props',4],['mats',1],['mats',2],['mats',3]]},
- {id:'humanities',ar:'الدراسات (الطقس والنبات)',en:'Humanities',max:20,school:14,pools:[['wthr',1],['wthr',2],['wthr',3],['wthr',4]]}];
+ {id:'humanities',ar:'الدراسات الاجتماعية',en:'Humanities',max:20,school:14,pools:[['humanities',1],['humanities',2],['humanities',3],['humanities',4]]}];
 function buildQuiz(id){const qz=QUIZZES.find(x=>x.id===id);if(!qz)return[];const used=new Set(),out=[];let shift=0;
  while(out.length<qz.max&&shift<qz.pools.length*qz.max){const [s,l]=qz.pools[(out.length+shift)%qz.pools.length];let got=null;
   for(let t=0;t<40&&!got;t++){const q=GEN[s][l]();if(!q.kind&&q.choices&&!used.has(q.key))got=q}

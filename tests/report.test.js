@@ -3,7 +3,7 @@ const { loadApp } = require('./helpers/load-app');
 const text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]*>/g, ' ');
 const e = (subj, en, due, box = 2) => ({ subj, lvl: 1, ar: 'ع-' + en, en, box, due, seen: 3, miss: 1 });
 const SEED = (today) => ({
-  srs: { a: e('math', 'Alpha', 1), b: e('props', 'Beta', 2), c: e('punct', 'Gamma', 3), d: e('wthr', 'Delta', 4), f: e('english', 'Epsilon', 5), g: e('science', 'Zeta', 6), h: e('arabic', 'HiddenAr', 1), i: e('quran', 'HiddenQ', 1), later: e('math', 'NotDue', today + 50) },
+  srs: { a: e('math', 'Alpha', 1), b: e('props', 'Beta', 2), c: e('punct', 'Gamma', 3), d: e('humanities', 'Delta', 4), f: e('english', 'Epsilon', 5), g: e('science', 'Zeta', 6), h: e('arabic', 'HiddenAr', 1), i: e('quran', 'HiddenQ', 1), later: e('math', 'NotDue', today + 50) },
   streak: { last: today, n: 4 }, daily: { day: today, done: true, stars: 3 },
   quiz: { science: { best: 22, last: 20, max: 30, at: today } }
 });
