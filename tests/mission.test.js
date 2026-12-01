@@ -34,25 +34,25 @@ test('fresh child: 10 valid questions from visible groups, distinct keys, differ
 
 test('due topics come first, most overdue first, and every candidate appears', () => {
   const srs = {
-    'props|Materials: stretchy': entry('props', 1, 'Materials: stretchy', 19995),
+    'props|Properties: stretchy': entry('props', 1, 'Properties: stretchy', 19995),
     'punct|Capital letters for names and I': entry('punct', 1, 'Capital letters for names and I', 20000),
     'mfocus|Odd and even': entry('mfocus', 1, 'Odd and even', 20000, 2, 3)
   };
   for (let r = 0; r < 40; r++) {
     const app = loadApp({ storage: { srs } }); seedRandom(app, r + 1);
     const qs = app.run('buildMission(20000)');
-    assert.strictEqual(qs[0].mtopic.id, 'props|Materials: stretchy');
+    assert.strictEqual(qs[0].mtopic.id, 'props|Properties: stretchy');
     const ids = new Set(qs.map(q => q.mtopic.id));
     for (const k of Object.keys(srs)) assert.ok(ids.has(k), k);
   }
 });
 
 test('with nothing due, a weak topic from stats is used', () => {
-  const stats = { 'props|1|Materials: bendy': { s: 'props', l: 1, ar: 'x', en: 'Materials: bendy', n: 5, w: 3 } };
+  const stats = { 'props|1|Properties: bendy': { s: 'props', l: 1, ar: 'x', en: 'Properties: bendy', n: 5, w: 3 } };
   for (let r = 0; r < 30; r++) {
     const app = loadApp({ storage: { stats } }); seedRandom(app, r + 1);
     const qs = app.run('buildMission(20000)');
-    assert.ok(qs.some(q => q.mtopic.id === 'props|Materials: bendy'));
+    assert.ok(qs.some(q => q.mtopic.id === 'props|Properties: bendy'));
     assert.strictEqual(qs.length, 10);
   }
 });

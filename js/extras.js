@@ -126,7 +126,7 @@ const SCEN=[['🌸','يشمّ الطفل الزهرة بـ…','The child smells
  ['⚽','يركل الطفل الكرة بـ…','The child kicks a ball with his…','feet',['hands','ears','eyes']],['👏','يصفّق الطفل بـ…','The child claps with his…','hands',['feet','nose','ears']],
  ['🧢','يضع الطفل القبّعة على…','The child puts a hat on his…','head',['feet','hands','tummy']],['🧦','يلبس الطفل الجوارب في…','The child wears socks on his…','feet',['hands','head','ears']],
  ['🧤','يلبس الطفل القفّازات في…','The child wears gloves on his…','hands',['feet','head','nose']],['🏃','يجري الطفل بـ…','The child runs with his…','legs',['ears','eyes','hands']],
- ['🍽️','الطعام الذي نأكله ينزل إلى…','The food we eat goes down to our…','tummy',['head','hands','feet']]];
+ ['🧠','نفكّر بالمخّ الموجود في…','We think with the brain inside our…','head',['hands','feet','tummy']],['🖊️','نمسك القلم ونكتب بـ…','We hold a pencil and write with our…','hands',['feet','ears','nose']]];
 function scen(){const e=pick(SCEN);return{key:'bc:'+e[3]+e[0],title:{ar:e[1],en:e[2]},visual:`<div class="em">${e[0]}</div>`,choices:shuffle([e[3],...e[4]]).map(k=>ch(bpLbl(k),k===e[3])),cols:2}}
 const COUNT=[['كم عدد عيون الطفل؟','How many eyes does a child have?',2,[1,3,4],'👀'],['كم أذنًا للطفل؟','How many ears does a child have?',2,[1,3,5],'👂'],['كم أنفًا للطفل؟','How many noses does a child have?',1,[2,3,4],'👃'],
  ['كم فمًا للطفل؟','How many mouths does a child have?',1,[2,3,4],'👄'],['كم إصبعًا في اليد الواحدة؟','How many fingers on one hand?',5,[4,6,10],'🖐️'],['كم إصبعًا في اليدين معًا؟','How many fingers on both hands together?',10,[5,8,12],'🙌'],
@@ -141,7 +141,7 @@ const ACT={see:'نرى|See',hear:'نسمع|Hear',smell:'نشمّ|Smell',taste:'�
 const SENSE2=[['👁️','ماذا نفعل بالعينين؟','What do we do with our eyes?','see'],['👂','ماذا نفعل بالأذنين؟','What do we do with our ears?','hear'],['👃','ماذا نفعل بالأنف؟','What do we do with our nose?','smell'],['👅','ماذا نفعل باللسان؟','What do we do with our tongue?','taste'],['✋','ماذا نفعل بأيدينا وجلدنا؟','What do we do with our hands and skin?','touch']];
 function senseRev(){const e=pick(SENSE2);return{key:'br:'+e[3],title:{ar:e[1],en:e[2]},visual:`<div class="em">${e[0]}</div>`,choices:shuffle([e[3],...sample(Object.keys(ACT).filter(k=>k!==e[3]),3)]).map(k=>ch(()=>dualHTML(ACT[k]),k===e[3])),cols:2}}
 function bodyL4(){const t=rnd(0,5);if(t===0)return senseTap();if(t===1)return nameHL();if(t===2)return count();if(t===3){return qFromEntry('bo:',pick(ORGAN))}if(t===4)return senseRev();return scen()}
-GEN.body=[null,()=>tapPart(pick(['head','eyes','ears','nose','mouth','hands','feet','tummy'])),()=>Math.random()<.5?senseTap():tapPart(pick(['hair','neck','knees','legs','arms','chest'])),()=>Math.random()<.55?scen():nameHL(),bodyL4];
+GEN.body=[null,()=>tapPart(pick(['head','eyes','ears','nose','mouth','hands','feet','tummy'])),()=>Math.random()<.5?senseTap():tapPart(pick(['hair','neck','knees','legs','arms','chest'])),()=>pick([scen,scen,nameHL,sameDiff])(),()=>pick([bodyL4,bodyL4,sameDiff])()];
 function tapBody(part){if(S.lock)return;const q=S.qs[S.i],same=sel=>document.querySelectorAll(`.bodysvg .bp[data-part="${sel}"]`);
  if(q.ok.includes(part)){S.lock=true;same(part).forEach(x=>x.classList.add('okp'));SFX.ok();if(!S.tries)S.score++;praise();setTimeout(nextQ,1300)}
  else{S.tries++;const els=same(part);els.forEach(x=>x.classList.add('nop'));setTimeout(()=>els.forEach(x=>x.classList.remove('nop')),650);SFX.boing();encourage();scaffold(q,S.tries,()=>same(q.ok[0]),'glowp')}}

@@ -19,83 +19,6 @@ const TIPS={
  punct:{ar:'💡 كل جملة تبدأ بحرف كبير وتنتهي بعلامة: نقطة (.) أو استفهام (؟) أو تعجّب (!). اكتب جملة واحدة كل يوم.',en:'💡 Every sentence starts with a capital letter and ends with a mark: . or ? or !  Write one sentence every day.'},
  mfocus:{ar:'💡 جرّب: ضع ١٣ مكعّبًا في أزواج — هل بقي واحد وحده؟ وقارن طول قلمين بوضع بدايتهما على نفس الخط.',en:'💡 Try it: put 13 cubes in pairs — is one left alone? Compare two pencils by starting both at the same line.'}};
 
-/* extra words for the "words to review" box */
-Object.assign(MAR,{stretchy:'يتمدّد',bendy:'ينثني',stiff:'جامد لا ينثني'});
-const PROPW={
- stretchy:{id:'st',q:{ar:'هل يمكن شدّه ليصبح أطول؟ هل هو يتمدّد (stretchy)؟',en:'Can you stretch it? Is it stretchy?'}},
- bendy:{id:'be',q:{ar:'هل يمكن ثنيه بسهولة دون أن ينكسر؟ هل هو ينثني (bendy)؟',en:'Can you bend it easily without breaking? Is it bendy?'}},
- waterproof:{id:'wa',q:{ar:'هل هو مانع للماء؟ (الماء لا ينفذ منه)',en:'Is it waterproof? (Water cannot get through.)'}},
- absorbent:{id:'ab',q:{ar:'هل هو ماصّ؟ (يمتصّ الماء)',en:'Is it absorbent? (It soaks up water.)'}}};
-Object.keys(PROPW).forEach(p=>MAR['not '+p]='ليس '+MAR[p]);
-const P4=Object.keys(PROPW);
-
-/* ----- Properties lab ----- */
-const RBAND='<svg viewBox="0 0 64 40" style="width:1em;height:.62em;vertical-align:-.05em"><ellipse cx="32" cy="20" rx="26" ry="12" fill="none" stroke="#e8505b" stroke-width="7"/></svg>';
-const pi=(e,n,ar,T,F)=>({e,n,ar,T,F});
-const PI=[
- pi('🎈','balloon','بالونة',['stretchy','waterproof'],['absorbent','hard','stiff','rough']),
- pi(RBAND,'rubber band','رباط مطّاطي',['stretchy','bendy'],['hard','stiff','absorbent','transparent']),
- pi('🧦','sock','جورب',['stretchy','soft','absorbent'],['hard','stiff','waterproof','shiny']),
- pi('🧤','woolly glove','قفّاز صوفي',['stretchy','soft','absorbent'],['hard','stiff','waterproof','shiny']),
- pi('🪨','rock','صخرة',['hard','stiff','rough'],['stretchy','bendy','soft','absorbent','transparent']),
- pi('🧱','brick','طوبة',['hard','stiff','rough'],['stretchy','bendy','soft','transparent','shiny']),
- pi('🪟','glass window','نافذة زجاج',['hard','stiff','transparent','shiny','waterproof'],['stretchy','bendy','soft','absorbent','rough']),
- pi('🔑','key','مفتاح',['hard','stiff','shiny'],['stretchy','bendy','soft','absorbent','transparent']),
- pi('📎','paper clip','مشبك ورق',['bendy','shiny'],['stretchy','absorbent','transparent','soft']),
- pi('📄','paper','ورق',['bendy','absorbent'],['stretchy','hard','waterproof','shiny','transparent']),
- pi('🧽','sponge','إسفنجة',['soft','absorbent','bendy'],['hard','waterproof','shiny','transparent']),
- pi('☂️','umbrella','مظلّة',['waterproof'],['absorbent','stretchy','transparent']),
- pi('🥾','wellies','حذاء مطر',['waterproof'],['absorbent','transparent','shiny']),
- pi('🧻','tissue paper','مناديل ورق',['soft','absorbent','bendy'],['hard','waterproof','shiny','transparent']),
- pi('🪣','plastic bucket','دلو بلاستيك',['waterproof','hard'],['absorbent','stretchy','soft']),
- pi('🪵','wooden log','جذع خشب',['hard','stiff','rough'],['stretchy','bendy','soft','transparent']),
- pi('🐚','shell','صدفة',['hard','rough'],['stretchy','bendy','soft','absorbent']),
- pi('🧸','teddy bear','دبدوب',['soft','bendy'],['hard','waterproof','shiny','transparent']),
- pi('🧣','scarf','وشاح',['soft','bendy','absorbent'],['hard','waterproof','shiny','transparent']),
- pi('🧥','raincoat','معطف مطر',['waterproof','bendy'],['absorbent','hard','transparent'])
-];
-const pvis=it=>()=>`<div class="em">${it.e}</div><div class="vname"><span dir="ltr">${it.n}</span><small dir="rtl" class="arab" style="display:block">${it.ar}</small></div>`;
-const YESB=()=>`<span dir="ltr">✔ Yes</span><small dir="rtl" class="arab">نعم</small>`,NOB=()=>`<span dir="ltr">✘ No</span><small dir="rtl" class="arab">لا</small>`;
-function pYN(p){const P=PROPW[p],el=PI.filter(i=>i.T.includes(p)||i.F.includes(p)),yes=Math.random()<.5,pool=el.filter(i=>yes?i.T.includes(p):i.F.includes(p)),it=pick(pool.length?pool:el),ok=it.T.includes(p);
- return{key:'p'+P.id+'y:'+it.n,rev:{e:it.e,n:it.n,a:ok?p:'not '+p},title:P.q,visual:pvis(it),speak:SP(it.n),choices:shuffle([true,false]).map(v=>ch(v?YESB:NOB,v===ok)),cols:2}}
-function pOdd(p){const P=PROPW[p],neg=Math.random()<.5,T=PI.filter(i=>i.T.includes(p)),F=PI.filter(i=>i.F.includes(p)),one=pick(neg?F:T),rest=sample(neg?T:F,3);
- return{key:'p'+P.id+'o:'+one.n+(neg?'n':'y'),rev:{e:one.e,n:one.n,a:neg?'not '+p:p},title:neg?{ar:`أيّ شيء ليس ${MAR[p]}؟`,en:`Which one is NOT ${p}?`}:{ar:`أيّ شيء ${MAR[p]}؟`,en:`Which one is ${p}?`},visual:'<div class="em">🧩</div>',speak:SP('Which one is '+(neg?'not ':'')+p),choices:shuffle([one,...rest]).map(x=>picN(x.e,x.n,x===one)),cols:2}}
-function pWhich(){const it=pick(PI.filter(i=>i.T.length&&i.F.length>=2)),a=pick(it.T),ds=sample(it.F,Math.min(3,it.F.length));
- return{key:'pdw:'+it.n+a,rev:{e:it.e,n:it.n,a},title:{ar:'أيّ كلمة تصف هذا الشيء؟',en:'Which word describes it?'},visual:pvis(it),speak:SP(it.n),choices:shuffle([a,...ds]).map(x=>ch(()=>wd(x),x===a)),cols:2}}
-/* Q: [emoji, arQ, enQ, answer, [distractors]] */
-const PSC=[
- ['🎈','نشدّ البالونة فتصبح أكبر وأطول. ما اسم هذه الخاصية؟','When you pull a balloon it gets bigger and longer. What is this property?','يتمدّد|stretchy',['مانع للماء|waterproof','صلب|hard','لامع|shiny']],
- ['📎','نثني مشبك الورق ولا ينكسر. ما اسم هذه الخاصية؟','You can bend a paper clip and it does not break. What is this property?','ينثني|bendy',['يتمدّد|stretchy','ماصّ|absorbent','شفّاف|transparent']],
- ['🪨','نحاول ثني الصخرة ولكنها لا تنثني. كيف نصفها؟','You try to bend a rock but it will not bend. How can we describe it?','صلبة|hard',['تنثني|bendy','تتمدّد|stretchy','ماصّة|absorbent']],
- ['☔','الماء لا ينفذ من خلال المظلّة. ما اسم هذه الخاصية؟','Water cannot go through an umbrella. What is this property?','مانع للماء|waterproof',['ماصّ|absorbent','يتمدّد|stretchy','خشن|rough']],
- ['🧽','الإسفنجة تمتصّ الماء. ما اسم هذه الخاصية؟','A sponge soaks up water. What is this property?','ماصّ|absorbent',['مانع للماء|waterproof','صلب|hard','لامع|shiny']],
- ['🪟','نرى من خلال زجاج النافذة. ما اسم هذه الخاصية؟','We can see through a window. What is this property?','شفّاف|transparent',['خشن|rough','ماصّ|absorbent','يتمدّد|stretchy']],
- ['🧸','الدبدوب سهل الضغط عليه. ما اسم هذه الخاصية؟','A teddy is easy to squash. What is this property?','ناعم|soft',['صلب|hard','لامع|shiny','مانع للماء|waterproof']],
- ['💍','الخاتم يلمع في الضوء. ما اسم هذه الخاصية؟','A ring sparkles in the light. What is this property?','لامع|shiny',['خشن|rough','ماصّ|absorbent','ناعم|soft']],
- ['🐚','سطح الصدفة غير أملس ويخدش اليد. ما اسم هذه الخاصية؟','A shell feels scratchy and bumpy. What is this property?','خشن|rough',['ناعم|soft','شفّاف|transparent','ماصّ|absorbent']],
- ['🤏','نشدّ شيئًا من الطرفين فيصبح أطول. ماذا نفعل به؟','We pull something from both ends and it gets longer. What are we doing?','نمدّه|stretch',['نثنيه|bend','نضغطه|squash','نلفّه|twist']],
- ['🥤','نحرّك شيئًا ليصبح على شكل منحنى دون أن ينقطع. ماذا نفعل به؟','We make something curve into a new shape without breaking it. What are we doing?','نثنيه|bend',['نمدّه|stretch','نضغطه|squash','نبلّله|wet']],
- ['🫳','نضغط على شيء ناعم فيصبح أصغر. ماذا نفعل به؟','We press a soft thing and it gets smaller. What are we doing?','نضغطه|squash',['نمدّه|stretch','نثنيه|bend','نقطعه|cut']]
-];
-const pScene=()=>qFromEntry('psc:',pick(PSC));
-const PUSE=[
- ['👖','نريد خامة للملابس تتمدّد عند اللبس. أيّها أفضل؟','We need a material for clothes that can stretch when we put them on. Which is best?','قماش مطّاطي|Stretchy fabric',['حجر|Stone','زجاج|Glass','معدن|Metal']],
- ['🥾','لماذا نصنع حذاء المطر من المطّاط؟','Why are wellies made of rubber?','لأنه مانع للماء|Because it is waterproof',['لأنه ماصّ للماء|Because it is absorbent','لأنه شفّاف|Because it is transparent','لأنه يلمع|Because it is shiny']],
- ['🧽','لماذا نستعمل الإسفنجة لتنظيف الماء المسكوب؟','Why do we use a sponge to clean up spills?','لأنها ماصّة|Because it is absorbent',['لأنها مانعة للماء|Because it is waterproof','لأنها صلبة|Because it is hard','لأنها شفّافة|Because it is transparent']],
- ['🪟','لماذا نصنع النوافذ من الزجاج؟','Why are windows made of glass?','لأنه شفّاف|Because it is transparent',['لأنه يتمدّد|Because it stretches','لأنه ماصّ|Because it is absorbent','لأنه ناعم|Because it is soft']],
- ['🎒','لماذا نصنع حقيبة المدرسة من قماش مانع للماء؟','Why is a school bag made of waterproof cloth?','ليبقى ما بداخلها جافًّا|To keep things inside dry',['ليبتلّ ما بداخلها|To make things wet inside','ليتمدّد|To make it stretch','ليصبح شفّافًا|To make it see-through']],
- ['🎈','لماذا تصلح البالونة للنفخ؟','Why can we blow up a balloon?','لأنها تتمدّد|Because it stretches',['لأنها صلبة|Because it is hard','لأنها ماصّة|Because it is absorbent','لأنها شفّافة|Because it is see-through']],
- ['🪑','لماذا نصنع ساق الكرسي من خشب صلب؟','Why is a chair leg made of hard wood?','ليحمل وزننا ولا ينثني|To hold our weight and not bend',['ليتمدّد|So it can stretch','ليمتصّ الماء|To soak up water','ليلمع|To make it shiny']]
-];
-const pUse=()=>qFromEntry('pus:',pick(PUSE));
-const pyn=()=>pYN(pick(P4)),pod=()=>pOdd(pick(P4));
-GEN.props=[null,
- ()=>pick([pScene,pScene,()=>pYN('stretchy'),()=>pYN('bendy'),()=>pYN('stretchy')])(),
- ()=>pick([()=>pYN('waterproof'),()=>pYN('absorbent'),()=>pYN('bendy'),()=>pYN('stretchy'),()=>pYN('waterproof')])(),
- ()=>pick([pWhich,pWhich,pod,pod])(),
- ()=>pick([pScene,pWhich,pod,pyn,pUse,pUse])()];
-LVD.props=[{ar:'ماذا تعني: يتمدّد وينثني؟',en:'What do stretchy & bendy mean?'},{ar:'نعم أم لا: يتمدّد · ينثني · مانع للماء · ماصّ',en:'Yes or no: stretchy · bendy · waterproof · absorbent'},{ar:'اختر الكلمة الصحيحة + الغريب بينها',en:'Pick the describing word + odd one out'},{ar:'لماذا نستعمله؟ تحدٍّ مخلوط',en:'Why do we use it? Mixed challenge'}];
-
 /* ----- Weather & plants ----- */
 const WN={sunny:['☀️','مشمس','Sunny'],rainy:['🌧️','ممطر','Rainy'],windy:['💨','عاصف','Windy'],cloudy:['☁️','غائم','Cloudy'],snowy:['❄️','ثلجي','Snowy']};
 const CL={
@@ -227,11 +150,9 @@ LVD.mfocus=[{ar:'فردي وزوجي بالأزواج واختيار العدد'
 
 /* ----- parent report wiring ----- */
 const OEL='فردي وزوجي|Odd and even',LNL='أطول وأقصر|Longer and shorter';
-const TP={props:{pdw:'وصف الشيء بكلمة|Describing an object with a word',psc:'معنى كلمات الخصائص|Meaning of property words',pus:'لماذا نستعمل هذه الخامة|Why this material is used'},
- wthr:{wnm:'أسماء الطقس|Weather names',wsu:'فائدة الشمس|What the sun is for',wsc:'الطقس والنشاطات|Weather facts',wcl:'ماذا نلبس في كل طقس|What to wear in each weather',wrc:'ماذا نلبس في كل طقس|What to wear in each weather',wno:'ماذا نلبس في كل طقس|What to wear in each weather',wpl:'ماذا تعطينا النباتات|What plants give us',wnp:'ماذا تعطينا النباتات|What plants give us',wpg:'ماذا تعطينا النباتات|What plants give us'},
+const TP={wthr:{wnm:'أسماء الطقس|Weather names',wsu:'فائدة الشمس|What the sun is for',wsc:'الطقس والنشاطات|Weather facts',wcl:'ماذا نلبس في كل طقس|What to wear in each weather',wrc:'ماذا نلبس في كل طقس|What to wear in each weather',wno:'ماذا نلبس في كل طقس|What to wear in each weather',wpl:'ماذا تعطينا النباتات|What plants give us',wnp:'ماذا تعطينا النباتات|What plants give us',wpg:'ماذا تعطينا النباتات|What plants give us'},
  punct:{pen:'علامة نهاية الجملة (. ? !)|End mark of a sentence (. ? !)',pco:'الحرف الكبير وعلامة النهاية|Capital letter and end mark',pca:'الحرف الكبير للأسماء وI|Capital letters for names and I',pki:'جملة سؤال أم خبر|Question or telling sentence',pbu:'كتابة الجملة بترتيب صحيح|Building a sentence'},
  mfocus:{oe1:OEL,oe2:OEL,oe3:OEL,oe4:OEL,oe5:OEL,ln1:LNL,ln2:LNL,ln3:LNL,ln4:LNL,ln5:'ترتيب الأشياء بالطول|Ordering by length'}};
-P4.forEach(p=>{const id=PROPW[p].id,t=`خصائص المواد: ${MAR[p]}|Materials: ${p}`;TP.props['p'+id+'y']=t;TP.props['p'+id+'o']=t});
 Object.assign(TOPIC,TP);Object.assign(SUBGRP,{props:'science',wthr:'science',punct:'english',mfocus:'math'});
 const FOCUS=[
  {id:'props',ic:'🔬',mark:'Science 19/30',ar:'خصائص المواد: يتمدّد · ينثني · مانع للماء',en:'Material properties: stretchy · bendy · waterproof'},

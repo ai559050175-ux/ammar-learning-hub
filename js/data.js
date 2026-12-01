@@ -126,65 +126,6 @@ const PATTERNS=[
 ];
 const SOUNDS=['sh','ch','th','ai','ee','oa','igh','oo','ar','or','ow'];
 
-/* ---------- Science (strings are "ar|en") ---------- */
-const ANIMALS={
- carn:[['🦁','أسد','Lion'],['🐯','نمر','Tiger'],['🦈','قرش','Shark'],['🐺','ذئب','Wolf'],['🦅','نسر','Eagle'],['🐊','تمساح','Crocodile'],['🐍','ثعبان','Snake'],['🦉','بومة','Owl'],['🕷️','عنكبوت','Spider'],['🐸','ضفدع','Frog']],
- herb:[['🐄','بقرة','Cow'],['🐰','أرنب','Rabbit'],['🐘','فيل','Elephant'],['🦒','زرافة','Giraffe'],['🐴','حصان','Horse'],['🐑','خروف','Sheep'],['🦌','غزال','Deer'],['🦓','حمار وحشي','Zebra'],['🐐','ماعز','Goat'],['🦛','فرس النهر','Hippo']],
- omni:[['🐻','دبّ','Bear'],['🐷','خنزير','Pig'],['🐔','دجاجة','Chicken'],['🧑','الإنسان','Human'],['🦆','بطة','Duck'],['🦊','ثعلب','Fox'],['🦝','راكون','Raccoon'],]
-};
-const DIETS={carn:['🥩','آكل لحوم','Carnivore'],herb:['🌿','آكل أعشاب','Herbivore'],omni:['🍽️','آكل للاثنين','Omnivore']};
-const MATS={wood:['🪵','خشب','Wood'],metal:['⚙️','معدن','Metal'],plastic:['🧴','بلاستيك','Plastic'],glass:['🔍','زجاج','Glass']};
-const OBJS=[
- ['🚪','باب خشبي','Wooden door','wood'],['✏️','قلم رصاص','Pencil','wood'],['🪵','جذع شجرة','Log','wood'],['🏏','مضرب كريكيت','Cricket bat','wood'],
- ['🔑','مفتاح','Key','metal'],['🔧','مفتاح ربط','Spanner','metal'],['🔔','جرس','Bell','metal'],['🪙','عملة','Coin','metal'],['⚓','مرساة','Anchor','metal'],['🍴','شوكة وسكين','Fork and knife','metal'],
- ['🥤','كوب بلاستيك','Plastic cup','plastic'],['🧴','زجاجة شامبو','Shampoo bottle','plastic'],['🪥','فرشاة أسنان','Toothbrush','plastic'],['🍼','رضّاعة','Baby bottle','plastic'],
- ['🪟','نافذة','Window','glass'],['🥛','كوب زجاج','Glass of milk','glass'],['🍷','كأس','Wine glass','glass'],['🪞','مرآة','Mirror','glass'],['🫙','برطمان','Jar','glass'],['💡','مصباح','Light bulb','glass']
-];
-/* Q: [emoji, arQ, enQ, answer, [distractors]] */
-const SCI3=[
- ['❄️','الجو بارد وتتساقط الثلوج. أيّ فصل هذا؟','It is cold and snowy. Which season?','شتاء|Winter',['ربيع|Spring','صيف|Summer','خريف|Autumn']],
- ['🌸','تتفتّح الأزهار وتولد الحيوانات الصغيرة. أيّ فصل؟','Flowers bloom and baby animals are born. Which season?','ربيع|Spring',['شتاء|Winter','صيف|Summer','خريف|Autumn']],
- ['☀️','الجو حارّ ونذهب إلى الشاطئ. أيّ فصل؟','It is hot and we go to the beach. Which season?','صيف|Summer',['شتاء|Winter','ربيع|Spring','خريف|Autumn']],
- ['🍂','تتساقط أوراق الأشجار. أيّ فصل؟','Leaves fall from the trees. Which season?','خريف|Autumn',['شتاء|Winter','ربيع|Spring','صيف|Summer']],
-  ['🍦','في أيّ فصل نأكل الآيس كريم أكثر؟','In which season do we eat the most ice-cream?','صيف|Summer',['شتاء|Winter','خريف|Autumn','ربيع|Spring']],
-  ['☀️','ما هذا الطقس؟','What is the weather?','مشمس|Sunny',['ممطر|Rainy','عاصف|Windy','غائم|Cloudy']],
- ['🌧️','ما هذا الطقس؟','What is the weather?','ممطر|Rainy',['مشمس|Sunny','ثلجي|Snowy','عاصف|Windy']],
- ['💨','ما هذا الطقس؟','What is the weather?','عاصف|Windy',['مشمس|Sunny','ممطر|Rainy','غائم|Cloudy']],
- ['☁️','ما هذا الطقس؟','What is the weather?','غائم|Cloudy',['مشمس|Sunny','ثلجي|Snowy','عاصف|Windy']],
- ['❄️','ما هذا الطقس؟','What is the weather?','ثلجي|Snowy',['مشمس|Sunny','غائم|Cloudy','ممطر|Rainy']],
- ['🌈','ماذا نرى في السماء بعد المطر والشمس؟','What do we see after rain and sun together?','قوس قزح|Rainbow',['ثلج|Snow','رعد|Thunder','ضباب|Fog']],
- ['🌱','أيّ جزء من النبات يمتصّ الماء من التربة؟','Which plant part takes in water from the soil?','الجذور|Roots',['الأوراق|Leaves','الزهرة|Flower','الساق|Stem']],
- ['🌿','أيّ جزء من النبات يصنع الغذاء بالشمس؟','Which plant part makes food using sunlight?','الأوراق|Leaves',['الجذور|Roots','الساق|Stem','البذرة|Seed']],
- ['🌻','أيّ جزء ملوّن ويجذب النحل؟','Which plant part is colourful and attracts bees?','الزهرة|Flower',['الجذور|Roots','الساق|Stem','الأوراق|Leaves']],
- ['🌰','ماذا ينمو منه نبات جديد؟','What does a new plant grow from?','البذرة|Seed',['الحجر|Stone','الرمل|Sand','الغيمة|Cloud']],
- ['🌲','أيّ جزء يحمل الأوراق والزهور ويقف شامخاً؟','Which part holds up the leaves and flowers?','الساق|Stem',['الجذور|Roots','البذرة|Seed','الثمرة|Fruit']],
- ['🐦','ماذا يغطّي جسم الطائر؟','What covers a bird’s body?','ريش|Feathers',['فرو|Fur','حراشف|Scales','صوف|Wool']],
- ['🐟','بماذا تسبح السمكة؟','What does a fish use to swim?','زعانف|Fins',['أجنحة|Wings','أرجل|Legs','خرطوم|Trunk']],
- ['🐑','ماذا يغطّي جسم الخروف؟','What covers a sheep’s body?','صوف|Wool',['ريش|Feathers','حراشف|Scales','زعانف|Fins']],
- ['🐍','ماذا يغطّي جسم الثعبان؟','What covers a snake’s body?','حراشف|Scales',['ريش|Feathers','صوف|Wool','فرو|Fur']],
- ['🦋','بماذا تطير الفراشة؟','What does a butterfly fly with?','أجنحة|Wings',['زعانف|Fins','أرجل|Legs','ذيل|Tail']],
- ['🐘','ماذا يستعمل الفيل ليشرب ويلتقط الأشياء؟','What does an elephant use to drink and pick things up?','خرطوم|Trunk',['منقار|Beak','زعانف|Fins','أجنحة|Wings']]
-];
-const EGG=[['🐔','دجاجة','Chicken'],['🦆','بطة','Duck'],['🐧','بطريق','Penguin'],['🐢','سلحفاة','Turtle'],['🐊','تمساح','Crocodile'],['🦅','نسر','Eagle']];
-const NOEGG=[['🐄','بقرة','Cow'],['🐶','كلب','Dog'],['🐱','قطة','Cat'],['🐴','حصان','Horse'],['🐰','أرنب','Rabbit'],['🐘','فيل','Elephant'],['🐑','خروف','Sheep']];
-const FEATH=[['🦅','نسر','Eagle'],['🦉','بومة','Owl'],['🦜','ببغاء','Parrot'],['🦆','بطة','Duck'],['🐔','دجاجة','Chicken'],['🐧','بطريق','Penguin']];
-const NOFEATH=[['🐟','سمكة','Fish'],['🐶','كلب','Dog'],['🐍','ثعبان','Snake'],['🐄','بقرة','Cow'],['🐸','ضفدع','Frog'],['🐱','قطة','Cat']];
-const WATER=[['🐟','سمكة','Fish'],['🐋','حوت','Whale'],['🐬','دلفين','Dolphin'],['🐙','أخطبوط','Octopus'],['🦈','قرش','Shark']];
-const LAND=[['🐄','بقرة','Cow'],['🦁','أسد','Lion'],['🐘','فيل','Elephant'],['🐴','حصان','Horse'],['🐰','أرنب','Rabbit']];
-const SCI4=[
- ['🌧️','ما أفضل مادة لصنع معطف المطر؟','Which material is best for a raincoat?','بلاستيك مقاوم للماء|Waterproof plastic',['ورق|Paper','قطن|Cotton wool','كرتون|Cardboard']],
- ['☂️','ما أفضل مادة لقماش المظلّة؟','Which material is best for an umbrella cover?','قماش مقاوم للماء|Waterproof cloth',['ورق|Paper','إسفنج|Sponge','منديل|Tissue']],
- ['🪟','ما أفضل مادة للنافذة لنرى من خلالها؟','Which material is best for a window so we can see through?','زجاج|Glass',['خشب|Wood','معدن|Metal','كرتون|Cardboard']],
- ['🍳','ما أفضل مادة لمقلاة الطبخ على النار؟','Which material is best for a cooking pan?','معدن|Metal',['ورق|Paper','بلاستيك|Plastic','قطن|Cotton']],
- ['🥾','ما أفضل مادة لحذاء المطر؟','Which material is best for wellies (rain boots)?','مطاط|Rubber',['ورق|Paper','زجاج|Glass','معدن|Metal']],
- ['🧸','ما أفضل مادة لدمية ناعمة نحتضنها؟','Which material is best for a soft cuddly toy?','قماش ناعم|Soft fabric',['معدن|Metal','زجاج|Glass','حجر|Stone']],
- ['🏠','ما أفضل مادة لبناء بيت قوي؟','Which material is best for building a strong house?','طوب|Bricks',['ورق|Paper','قطن|Cotton','ثلج|Ice']],
- ['🧊','لماذا نضع الطعام في الثلّاجة؟','Why do we put food in the fridge?','ليبقى باردًا وطازجًا|To keep it cold and fresh',['ليصبح ساخنًا|To make it hot','ليتحوّل إلى ماء|To turn it into water','لنراه فقط|Just to look at it']],
- ['🌱','ماذا يحتاج النبات ليكبر؟','What does a plant need to grow?','ماء وشمس|Water and sunlight',['ظلام فقط|Only darkness','حلوى|Sweets','ثلج فقط|Only ice']],
- ['🦷','لماذا ننظّف أسناننا؟','Why do we brush our teeth?','لتبقى صحية|To keep them healthy',['لتصبح زرقاء|To turn them blue','لتسقط|To make them fall out','لتكبر|To make them huge']],
- ['🥛','لماذا نشرب الماء كل يوم؟','Why do we drink water every day?','لأجسامنا تحتاجه|Our bodies need it',['لنصبح أطول فورًا|To grow taller at once','لنلوّن أيدينا|To colour our hands','لا سبب|No reason']]
-];
-
 /* ---------- Arabic ---------- */
 const ARW=[ /* [units, emoji, en] */
  [['أَ','سَ','د'],'🦁','Lion'],[['جَ','مَ','ل'],'🐪','Camel'],[['قَ','مَ','ر'],'🌙','Moon'],[['شَ','مْ','س'],'☀️','Sun'],

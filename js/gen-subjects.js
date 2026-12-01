@@ -27,22 +27,9 @@ function eng4(){const it=pick(PATTERNS),[w,e,s]=it;
  return{key:'e4b:'+w,title:{ar:'أيّ صورة تطابق الكلمة؟',en:'Which picture matches the word?'},speak:SP(w),visual:`<div class="word ltr">${w}</div>`,fallback:'',
   choices:shuffle([[e,true],...others.map(o=>[o[1],false])]).map(([em,ok])=>ch(`<span class="em" style="font-size:64px">${em}</span>`,ok)),cols:2}}
 
-/* ----- Science ----- */
-const animalVis=a=>()=>`<div class="em">${a[0]}</div><div class="vname">${dualHTML(a[1]+'|'+a[2])}</div>`;
-function sci1(){const k=pick(Object.keys(ANIMALS)),a=pick(ANIMALS[k]);
- return{key:'s1:'+a[2],title:{ar:'ماذا يأكل هذا الحيوان؟',en:'What does this animal eat?'},visual:animalVis(a),
-  choices:['carn','herb','omni'].map(x=>ch(()=>`<span class="ic">${DIETS[x][0]}</span>${dualHTML(DIETS[x][1]+'|'+DIETS[x][2])}`,x===k)),cols:3}}
-function sci2(){const o=pick(OBJS);
- return{key:'s2:'+o[2],title:{ar:'من أيّ مادة صُنع هذا الشيء؟',en:'What material is this object made of?'},visual:()=>`<div class="em">${o[0]}</div><div class="vname">${dualHTML(o[1]+'|'+o[2])}</div>`,
-  choices:shuffle(Object.keys(MATS)).map(m=>ch(()=>`<span class="ic">${MATS[m][0]}</span>${dualHTML(MATS[m][1]+'|'+MATS[m][2])}`,m===o[3])),cols:2}}
+/* ----- shared question builders (used by the curriculum track) ----- */
 function qFromEntry(pre,e){return{key:pre+e[2]+e[3],title:{ar:e[1],en:e[2]},visual:`<div class="em">${e[0]}</div>`,choices:shuffle([e[3],...e[4]]).map(x=>ch(D(x),x===e[3])),cols:2}}
-const sci3=()=>qFromEntry('s3:',pick(SCI3));
 function dyn(pre,ar,en,yes,no,em){const a=pick(yes);return{key:pre+a[2],title:{ar,en},visual:`<div class="em">${em}</div>`,choices:shuffle([[a,true],...sample(no,3).map(x=>[x,false])]).map(([x,ok])=>ch(()=>`<span class="ic">${x[0]}</span>${dualHTML(x[1]+'|'+x[2])}`,ok)),cols:2}}
-function sci4(){const t=rnd(0,9);
- if(t===7)return dyn('s4e:','أيّ حيوان يضع بيضًا؟','Which animal lays eggs?',EGG,NOEGG,'🥚');
- if(t===8)return dyn('s4f:','أيّ حيوان له ريش؟','Which animal has feathers?',FEATH,NOFEATH,'🪶');
- if(t===9)return dyn('s4w:','أيّ حيوان يعيش في الماء؟','Which animal lives in water?',WATER,LAND,'🌊');
- return qFromEntry('s4:',SCI4[rnd(0,SCI4.length-1)])}
 
 /* ----- Arabic ----- */
 const hOf=u=>u.includes(FATHA)?'fatha':u.includes(KASRA)?'kasra':u.includes(DAMMA)?'damma':null;
@@ -97,7 +84,7 @@ function quran4(){const pool=surahPool(),t=rnd(0,2);
  const s=pick(pool.filter(x=>x.clue));return{key:'q4c:'+s.id,title:{ar:'خمّن السورة من التلميح',en:'Guess the surah from the clue'},visual:()=>`<div class="em">${s.clue.e}</div><div class="vname">${s.clue[state.lang]}</div>`,
   choices:shuffle([s,...sample(pool.filter(x=>x!==s),3)]).map(x=>ch(sname(x),x===s)),cols:2}}
 
-const GEN={math:[null,mathL1,mathL2,mathL3,mathL4],english:[null,eng1,eng2,eng3,eng4],science:[null,sci1,sci2,sci3,sci4],arabic:[null,ar1,ar2,ar3,ar4],
+const GEN={math:[null,mathL1,mathL2,mathL3,mathL4],english:[null,eng1,eng2,eng3,eng4],science:[null],arabic:[null,ar1,ar2,ar3,ar4],
  quran:[null,()=>quranOrder(1),()=>quranOrder(2),()=>quranOrder(3),quran4]};
 const RECENT={};
 function buildRound(subj,lvl){const n=ROUND_LEN(subj,lvl),used=new Set(),out=[],prev=new Set(RECENT[subj+lvl]||[]);
