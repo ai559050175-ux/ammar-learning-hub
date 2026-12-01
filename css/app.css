@@ -279,3 +279,14 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .dots.compact{gap:10px;align-items:center;font-weight:bold;font-size:18px;color:var(--soft)}
 .dots.compact .pbar{flex:1;height:14px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08);overflow:hidden;min-width:40px}
 .dots.compact .pbar i{display:block;height:100%;border-radius:9px;box-shadow:none;background:var(--ok);transform:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:12px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:var(--r-card);padding:10px;box-shadow:var(--shadow-press);min-height:var(--tap)}
+.pthumb{position:relative;display:block;width:100%;background:#fff;border-radius:16px;overflow:hidden}
+.pthumb svg{display:block;width:100%;height:auto}
+.pcard.lock .pthumb svg{filter:grayscale(1) opacity(.35)}
+.plock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+.pdone{position:absolute;top:6px;inset-inline-end:6px;font-size:22px;background:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.ptitle{font-size:18px;font-weight:bold;text-align:center}.pneed{font-size:16px;color:var(--soft);font-weight:bold}
+.csvg .cr{stroke:#27304d;stroke-width:4;stroke-linejoin:round;cursor:pointer}
+.csvg .cl{stroke:#27304d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pthumb .cr{stroke-width:5}

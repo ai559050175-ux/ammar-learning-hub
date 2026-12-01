@@ -41,7 +41,10 @@ function loadApp(opts = {}) {
     run: code => vm.runInContext(code, ctx),
     html: () => dom.getAppHtml(),
     /* simulate a tap on an element with data-act (and optional dataset fields) */
-    click: (act, data = {}) => { const el = { dataset: { act, ...data } }; for (const fn of dom.listeners.click || []) fn({ target: { closest: () => el } }); },
+    click: (act, data = {}) => { const el = { dataset: { act, ...data } }; for (const fn of dom.listeners.click || []) fn({ target: { closest: sel => (String(sel).includes('data-r') ? null : el) } }); },
+    /* simulate a tap on a colouring region; returns the attributes the app set on it */
+    tap: id => { const attrs = {}; const el = { dataset: { r: id }, getAttribute: k => (k === 'data-r' ? id : null), setAttribute: (k, v) => { attrs[k] = v; } };
+      for (const fn of dom.listeners.click || []) fn({ target: { closest: sel => (String(sel).includes('data-r') ? el : null) } }); return attrs; },
     errors
   };
 }

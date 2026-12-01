@@ -156,7 +156,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  <div class="acts" style="margin-top:18px"><button class="btn" data-act="rclear">🗑️ ${L('مسح بيانات التقرير فقط','Clear report data only')}</button></div>`}
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[data-act]');if(!t)return;ac();const a=t.dataset.act;
+document.addEventListener('click',e=>{unlockAudio();const rg=e.target.closest('[data-r]');if(rg){ac();colourTap(rg.getAttribute('data-r'),rg);return}const t=e.target.closest('[data-act]');if(!t)return;ac();const a=t.dataset.act;
  switch(a){
   case 'home':closeModal();SFX.tap();renderHome();break;
   case 'funhub':SFX.tap();renderFunHub();break;
@@ -165,12 +165,11 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'memmenu':SFX.tap();renderMemMenu();break;
   case 'mstart':SFX.tap();startMem(+t.dataset.n);break;
   case 'mflip':flipMem(+t.dataset.i);break;
-  case 'color':SFX.tap();renderColMenu();break;
-  case 'cpick':COL.color=t.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===t));const cn=$('#cname');if(cn)cn.innerHTML=palName(COL.color);SFX.tap();break;
-  case 'colmenu':SFX.tap();renderColMenu();break;
-  case 'cpic':COL.pic=+t.dataset.i;SFX.tap();renderColor();break;
-  case 'cundo':{const h=(COL.hist&&COL.hist[COL.pic])||[],x=h.pop();if(x){if(x[1])COL.all[COL.pic][x[0]]=x[1];else delete COL.all[COL.pic][x[0]];SFX.tap();renderColor()}break}
-  case 'cclear':COL.all[COL.pic]={};if(COL.hist)COL.hist[COL.pic]=[];if(COL.cel)COL.cel[COL.pic]=0;renderColor();break;
+  case 'color':case 'colmenu':SFX.tap();renderColMenu();break;
+  case 'cpic':COLUI.pic=+t.dataset.i;SFX.tap();if(picOpen(COLUI.pic))renderColor();else{toast(L(`تحتاج ⭐ ${N(PICS[COLUI.pic]?PICS[COLUI.pic].need:0)} لفتح هذه الصورة`,`You need ⭐ ${PICS[COLUI.pic]?PICS[COLUI.pic].need:0} to unlock this picture`),true);renderColMenu()}break;
+  case 'cpick':if(PALETTE.some(p=>p.hex===t.dataset.c)){COLUI.color=t.dataset.c;SFX.tap();renderColor()}break;
+  case 'cundo':{const pc=PICS[COLUI.pic];if(pc&&colUndo(pc.id))SFX.tap();renderColor();break}
+  case 'cclear':{const pc=PICS[COLUI.pic];if(pc&&confirm(L('مسح تلوين هذه الصورة؟','Clear the colours of this picture?'))){colClear(pc.id);SFX.tap();renderColor()}break}
   case 'subj':SFX.tap();renderLevels(t.dataset.id);break;
   case 'lvl':SFX.tap();startRound(S.subj,+t.dataset.l);break;
   case 'levels':S.mission?renderHome():renderLevels(S.subj);break;
