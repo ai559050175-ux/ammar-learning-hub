@@ -4,7 +4,7 @@ const app=()=>$('#app');
 function applyLang(){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr'}
 function setTheme(s){const r=document.documentElement.style;if(s){r.setProperty('--c',s.c);r.setProperty('--c2',s.c2)}else{r.setProperty('--c','#4d9bff');r.setProperty('--c2','#2f6fe0')}}
 function renderTop(){$('#top').innerHTML=`<button class="ico" data-act="home" aria-label="home">🏠</button>
- <div class="brand">🎓 <span>${L('منصة عمّار التعليمية','Ammar Learning Hub')}</span></div>
+ <div class="brand">🛡️ <span>${L('أبطال عمّار',"Ammar's Heroes")}</span></div>
  <div class="pill" title="${L('النجوم','Stars')}">⭐ ${totalStars()}</div><div class="pill bdg" title="${L('الأوسمة','Badges')}">🏅 ${totalBadges()}</div>
  <button class="ico lang" data-act="lang">${state.lang==='ar'?'English':'العربية'}</button>
  <button class="ico" data-act="snd" aria-label="sound">${state.sound?'🔊':'🔇'}</button>

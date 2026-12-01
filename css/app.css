@@ -36,7 +36,7 @@ h1,h2{margin:0}
 .lvhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .lvhead h2{font-size:32px;flex:1}
 .btn{min-height:64px;padding:0 28px;border-radius:var(--r-btn);font-size:24px;font-weight:bold;background:#fff;box-shadow:var(--shadow-press);transition:transform .1s}
-.btn.pri{background:linear-gradient(145deg,#3ddc97,#1fa971);color:#fff}
+.btn.pri{background:var(--orange-d);color:#fff;box-shadow:0 5px 0 #b8420f}
 .btn.sec{background:#ffd34d}
 .btn.mini{min-height:56px;font-size:20px;padding:0 20px}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
@@ -197,7 +197,7 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .rowc{display:flex;justify-content:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 
 /* result */
-.result{text-align:center;background:#fff;border-radius:34px;padding:30px 20px;box-shadow:0 10px 0 rgba(0,0,0,.12);animation:slide .4s}
+.result{text-align:center;background:#fff;border-radius:var(--r-card);padding:30px 20px;box-shadow:var(--shadow-press);animation:slide .4s}
 .result h2{font-size:44px}
 .result .stars{font-size:90px}
 .result .stars span{display:inline-block;animation:starIn .6s both}
