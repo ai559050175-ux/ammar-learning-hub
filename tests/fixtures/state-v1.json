@@ -1,0 +1,6 @@
+{"lang":"ar","sound":true,"quranRange":"duha",
+ "prog":{"math":{"1":{"stars":3,"plays":4},"2":{"stars":2,"plays":2},"3":{"stars":1,"plays":1}},"science":{"1":{"stars":2,"plays":2}},"props":{"1":{"stars":3,"plays":3}}},
+ "bonus":4,"buddy":2,"examBest":31,
+ "stats":{"math|1|Odd and even":{"s":"math","l":1,"ar":"فردي وزوجي","en":"Odd and even","n":6,"w":3},
+          "science|1|What animals eat":{"s":"science","l":1,"ar":"ماذا تأكل الحيوانات","en":"What animals eat","n":5,"w":0},
+          "props|1|Materials: stretchy":{"s":"props","l":1,"ar":"خصائص المواد: يتمدّد","en":"Materials: stretchy","n":8,"w":2}}}

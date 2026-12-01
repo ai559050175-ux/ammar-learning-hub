@@ -490,7 +490,17 @@ const TRYAGAIN=[{ar:'حاول مرّة أخرى 💪',en:'Try again 💪'},{ar:'
 const $=s=>document.querySelector(s);
 const LS_KEY='ammar_hub_v1';
 let state={lang:'ar',sound:true,quranRange:'duha',prog:{}};
-(function load(){try{const r=localStorage.getItem(LS_KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object')Object.assign(state,o)}}catch(e){}})();
+function sanitizeState(o){const r=Object.assign({},o),num=(v,d)=>(typeof v==='number'||(typeof v==='string'&&v.trim()!==''))&&Number.isFinite(+v)?+v:d,obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ if('lang' in r&&r.lang!=='ar'&&r.lang!=='en')delete r.lang;
+ if('prog' in r){const p={};if(obj(r.prog))Object.keys(r.prog).forEach(s=>{if(!obj(r.prog[s]))return;p[s]={};Object.keys(r.prog[s]).forEach(l=>{const e=r.prog[s][l];if(obj(e))p[s][l]={stars:Math.max(0,Math.min(3,Math.floor(num(e.stars,0)))),plays:Math.max(0,Math.floor(num(e.plays,0)))}})});r.prog=p}
+ if('stats' in r){const t={};if(obj(r.stats))Object.keys(r.stats).forEach(k=>{const e=r.stats[k];if(obj(e)&&typeof e.s==='string'&&typeof e.en==='string')t[k]={s:e.s,l:num(e.l,1),ar:String(e.ar||e.en),en:e.en,n:Math.max(0,num(e.n,0)),w:Math.max(0,num(e.w,0))}});r.stats=t}
+ if('bonus' in r)r.bonus=Math.max(0,num(r.bonus,0));
+ if('examBest' in r)r.examBest=Math.max(0,num(r.examBest,0));
+ if('buddy' in r&&!Number.isInteger(r.buddy))delete r.buddy;
+ if('sound' in r)r.sound=r.sound!==false;
+ return r}
+function restoreFromCode(v){try{v=String(v||'').trim();if(!v.startsWith(BK))return false;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(BK.length)))));if(!o||typeof o!=='object'||Array.isArray(o)||!o.prog||typeof o.prog!=='object'||Array.isArray(o.prog))return false;const c=sanitizeState({prog:o.prog,bonus:o.bonus,buddy:o.buddy,examBest:o.examBest,stats:o.stats||{}});state.prog=c.prog;state.bonus=c.bonus||0;state.buddy=c.buddy;state.examBest=c.examBest||0;state.stats=c.stats||{};save();return true}catch(e){return false}}
+(function load(){try{const r=localStorage.getItem(LS_KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object'&&!Array.isArray(o))Object.assign(state,sanitizeState(o))}}catch(e){}})();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
 const tx=o=>(o&&typeof o==='object')?o[state.lang]:o;
@@ -1068,7 +1078,7 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'pgate':{const m=$('#modal');if(+($('#mans').value||0)===+m.dataset.ans){SFX.ok();parentMenu()}else{SFX.boing();toast(L('إجابة غير صحيحة','Not correct'),true)}break}
   case 'pstars':{state.bonus=Math.max(0,(state.bonus||0)+(+t.dataset.n));save();SFX.ok();renderTop();parentMenu();break}
   case 'pcopy':{const ta=$('#pcode');ta.select();try{document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(ta.value)}catch(e){}toast(L('تمّ نسخ الرمز ✔','Code copied ✔'),true);break}
-  case 'prestore':{const v=($('#pcode').value||'').trim();try{if(!v.startsWith(BK))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(BK.length)))));if(!o||typeof o.prog!=='object')throw 0;state.prog=o.prog;state.bonus=+o.bonus||0;state.buddy=o.buddy;state.examBest=o.examBest||0;state.stats=o.stats||{};save();SFX.win();renderTop();parentMenu('✅ '+L('تمّ استرجاع التقدّم','Progress restored'))}catch(e){SFX.boing();toast(L('الرمز غير صحيح','That code is not valid'),true)}break}
+  case 'prestore':{if(restoreFromCode($('#pcode').value)){SFX.win();renderTop();parentMenu('✅ '+L('تمّ استرجاع التقدّم','Progress restored'))}else{SFX.boing();toast(L('الرمز غير صحيح','That code is not valid'),true)}break}
   case 'mdone':closeModal();rerender();break;
   case 'report':closeModal();SFX.tap();renderReport();break;
   case 'rprint':window.print();break;
