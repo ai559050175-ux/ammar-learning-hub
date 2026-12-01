@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert');
 const { loadApp } = require('./helpers/load-app');
 const { seedRandom } = require('./helpers/seed');
 /* subjects already migrated to the curriculum track grow as tasks land */
-const DONE = ['math', 'mfocus', 'punct', 'props', 'body', 'mats', 'mspell', 'mfun', 'science', 'humanities'];
+const DONE = ['math', 'mfocus', 'punct', 'props', 'body', 'mats', 'mspell', 'mfun', 'science', 'humanities', 'phonics'];
 const LEGACY = /carnivore|herbivore|omnivore|\bSpring\b|\bAutumn\b|\bRoots?\b|\bLeaves\b|\bSeed\b|\bStem\b/i;
 const resolve = h => (typeof h === 'function' ? h() : h);
 const strip = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]*>/g, ' ');
