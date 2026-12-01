@@ -72,60 +72,6 @@ const SHAPES={
   objs:[['🥫','علبة معلبات','Tin can'],['🛢️','برميل','Barrel'],['🔋','بطارية','Battery']]}
 };
 
-/* ---------- English ---------- */
-const DIG={
- sh:[['ship','🚢'],['shop','🏪'],['fish','🐟'],['shell','🐚'],['sheep','🐑'],['shark','🦈'],['dish','🍽️'],['shirt','👕'],['brush','🪥'],['shed',''],['shut','']],
- ch:[['chip','🍟'],['chair','🪑'],['cheese','🧀'],['chick','🐥'],['cherry','🍒'],['lunch','🍱'],['bench','']],
- th:[['thin',''],['thumb','👍'],['bath','🛁'],['three','3️⃣'],['think','🤔'],['moth',''],['path',''],['thick',''],['this',''],['that','']]
-};
-const VOW={
- ai:[['rain','🌧️'],['train','🚂'],['snail','🐌'],['mail','📬'],['chain','⛓️'],['paint','🎨'],['tail',''],['wait',''],['pain','']],
- ee:[['tree','🌳'],['bee','🐝'],['feet','🦶'],['sheep','🐑'],['jeep','🚙'],['seed','🌱'],['green',''],['sleep','😴'],['queen','']],
- oa:[['boat','⛵'],['coat','🧥'],['goat','🐐'],['soap','🧼'],['toast',''],['road','🛣️'],['toad',''],['load','']],
- igh:[['night','🌃'],['light','💡'],['high',''],['right',''],['fight',''],['sight',''],['tight',''],['flight','✈️']]
-};
-const TRICKY=['the','said','was','you','they','go','no','so','my','her'];
-const SENT={
- the:'I can see ___ moon.',said:'Mum ___ it is time for bed.',was:'The cat ___ on the mat.',you:'Can ___ help me please?',
- they:'___ play in the park.',go:'Let us ___ to school.',no:'There is ___ milk left.',so:'I am ___ happy!',my:'This is ___ red bag.',her:'Mum has ___ hat on.'
-};
-const TWRONG={the:['said','was','go'],said:['the','my','go'],was:['the','my','her'],you:['the','was','go'],they:['the','was','said'],go:['the','was','my'],no:['said','go','was'],so:['the','said','go'],my:['said','was','go'],her:['said','was','go']};
-const DIG_A_OK=['shed','shut','bench','path','this'];
-const VOW_A_OK=['tail','wait','pain','right','high','sight','tight','toad','toast','queen'];
-const PATTERNS=[
- ["ship","🚢","sh",["th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["chip","🍟","ch",["th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["shop","🏪","sh",["th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["fish","🐟","sh",["ch","th","ai","ee","oa","igh","oo","or","ow"]],
- ["shell","🐚","sh",["ch","th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["cheese","🧀","ch",["sh","th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["chair","🪑","ch",["sh","th","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["bath","🛁","th",["ai","ee","oa","igh","oo","or","ow"]],
- ["thumb","👍","th",["sh","ch","ai","ee","oa","igh","oo","ar","or","ow"]],
- ["train","🚂","ai",["sh","ch","th","oa","igh","oo","ar","or","ow"]],
- ["rain","🌧️","ai",["sh","ch","th","igh","ar","or","ow"]],
- ["snail","🐌","ai",["sh","ch","th","ee","oa","igh","oo","or"]],
- ["tree","🌳","ee",["sh","ch","th","ai","oa","igh","oo","ar","or"]],
- ["sheep","🐑","ee",["sh","ch","th","ai","oa","igh","or","ow"]],
- ["bee","🐝","ee",["sh","ch","th","ai","igh"]],
- ["boat","⛵","oa",["sh","ch","th","ar","ow"]],
- ["coat","🧥","oa",["sh","ch","th","ai","ee","igh","or","ow"]],
- ["goat","🐐","oa",["sh","ch","th","igh","oo","ar","or","ow"]],
- ["soap","🧼","oa",["sh","ch","th","igh","oo","ar","or","ow"]],
- ["light","💡","igh",["sh","ch","th","ai","oa","ar","or","ow"]],
- ["night","🌃","igh",["sh","ch","th","ai","oa","oo","ar","or"]],
- ["moon","🌕","oo",["sh","ch","th","ee","igh","ar"]],
- ["book","📖","oo",["sh","ch","th","ai","oa","igh","or"]],
- ["spoon","🥄","oo",["sh","ch","th","ai","oa","igh","ar","or","ow"]],
- ["star","⭐","ar",["sh","ch","th","ai","ee","igh","oo","or"]],
- ["car","🚗","ar",["sh","ch","th","ai","oa","igh"]],
- ["fork","🍴","or",["sh","ch","th","ai","ee","oa","igh","oo","ar"]],
- ["corn","🌽","or",["sh","ch","th","ee","oa","igh","ar","ow"]],
- ["horse","🐴","or",["sh","ch","th","ai","ee","oa","igh","ar","ow"]],
- ["cow","🐄","ow",["sh","ch","th","ai","oa","igh"]]
-];
-const SOUNDS=['sh','ch','th','ai','ee','oa','igh','oo','ar','or','ow'];
-
 /* ---------- Arabic ---------- */
 const ARW=[ /* [units, emoji, en] */
  [['أَ','سَ','د'],'🦁','Lion'],[['جَ','مَ','ل'],'🐪','Camel'],[['قَ','مَ','ر'],'🌙','Moon'],[['شَ','مْ','س'],'☀️','Sun'],

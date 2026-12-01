@@ -1,32 +1,5 @@
 /* ----- English ----- */
-const blankW=(w,d)=>{const i=w.indexOf(d);return w.slice(0,i)+`<span class="gap">${d}</span>`+w.slice(i+d.length)};
-const wChoice=(w,e)=>ch(`${e?`<span class="ic">${e}</span>`:''}<span class="ltr">${w}</span>`,false);
 const SP=(t,r)=>({t,l:'en-GB',r:r||.75});
-function eng1(){if(Math.random()<.55){const cand=Object.keys(DIG).flatMap(k=>DIG[k].filter(x=>x[1]||DIG_A_OK.includes(x[0])).map(x=>[k,x]));const [d,[w,e]]=pick(cand);
-  return{key:'e1a:'+w,title:{ar:'اسمع الكلمة واختر الصوت الناقص',en:'Listen and pick the missing sound'},speak:SP(w),auto:1,fallback:`<b class="ltr">${w}</b>`,
-  visual:`${e?`<div class="em">${e}</div>`:''}<div class="word ltr">${blankW(w,d)}</div>`,choices:shuffle(['sh','ch','th']).map(x=>ch(`<span class="ltr">${x}</span>`,x===d)),cols:3}}
- const d=pick(Object.keys(DIG)),ds=Object.keys(DIG),others=ds.filter(x=>x!==d);const cw=pick(DIG[d]);
- const set=[[cw,true],...others.map(o=>[pick(DIG[o]),false])];
- return{key:'e1b:'+cw[0],title:{ar:`أيّ كلمة فيها الصوت <b class="ltr">${d}</b>؟`,en:`Which word has the sound <b class="ltr">${d}</b>?`},visual:`<div class="word ltr">${d}</div>`,
-  choices:shuffle(set).map(([wd,ok])=>{const c=wChoice(wd[0],wd[1]);c.ok=ok;return c}),cols:3}}
-function eng2(){const ts=Object.keys(VOW);if(Math.random()<.55){const cand=ts.flatMap(k=>VOW[k].filter(x=>x[1]||VOW_A_OK.includes(x[0])).map(x=>[k,x]));const [d,[w,e]]=pick(cand);
-  return{key:'e2a:'+w,title:{ar:'اسمع الكلمة واختر الصوت الناقص',en:'Listen and pick the missing sound'},speak:SP(w),auto:1,fallback:`<b class="ltr">${w}</b>`,
-  visual:`${e?`<div class="em">${e}</div>`:''}<div class="word ltr">${blankW(w,d)}</div>`,choices:shuffle(ts).map(x=>ch(`<span class="ltr">${x}</span>`,x===d)),cols:2}}
- const d=pick(ts),cw=pick(VOW[d]);const set=[[cw,true],...ts.filter(x=>x!==d).map(o=>[pick(VOW[o]),false])];
- return{key:'e2b:'+cw[0],title:{ar:`أيّ كلمة فيها الصوت <b class="ltr">${d}</b>؟`,en:`Which word has the sound <b class="ltr">${d}</b>?`},visual:`<div class="word ltr">${d}</div>`,
-  choices:shuffle(set).map(([wd,ok])=>{const c=wChoice(wd[0],wd[1]);c.ok=ok;return c}),cols:2}}
-function eng3(){const w=pick(TRICKY);if(Math.random()<.5){
-  return{key:'e3a:'+w,title:{ar:'اسمع واضغط على الكلمة الصحيحة',en:'Listen and tap the right word'},speak:SP(w,.7),auto:1,fallback:`<b class="ltr">${w}</b>`,visual:'<div class="em">👂</div>',
-  choices:shuffle([w,...sample(TRICKY.filter(x=>x!==w),3)]).map(x=>ch(`<span class="ltr">${x}</span>`,x===w)),cols:2}}
- const s=SENT[w];return{key:'e3b:'+w,title:{ar:'اسمع الجملة واختر الكلمة الناقصة',en:'Listen to the sentence and pick the missing word'},speak:SP(s.replace('___',w),.7),auto:1,fallback:`<span class="ltr">${s.replace('___','<b>'+w+'</b>')}</span>`,
-  visual:`<div class="sent ltr">${s.replace('___','<span class="gap">the</span>')}</div>`,choices:shuffle([w,...TWRONG[w]]).map(x=>ch(`<span class="ltr">${x}</span>`,x===w)),cols:2}}
-function eng4(){const it=pick(PATTERNS),[w,e,s]=it;
- if(Math.random()<.6){const ds=[s,...sample(it[3],3)];
-  return{key:'e4a:'+w,title:{ar:'أكمل الكلمة بالصوت الصحيح',en:'Complete the word with the right sound'},speak:SP(w),auto:1,fallback:`<b class="ltr">${w}</b>`,visual:`<div class="em">${e}</div><div class="word ltr">${blankW(w,s)}</div>`,choices:shuffle(ds).map(x=>ch(`<span class="ltr">${x}</span>`,x===s)),cols:2}}
- const others=sample(PATTERNS.filter(p=>p[0]!==w&&p[1]!==e),3);
- return{key:'e4b:'+w,title:{ar:'أيّ صورة تطابق الكلمة؟',en:'Which picture matches the word?'},speak:SP(w),visual:`<div class="word ltr">${w}</div>`,fallback:'',
-  choices:shuffle([[e,true],...others.map(o=>[o[1],false])]).map(([em,ok])=>ch(`<span class="em" style="font-size:64px">${em}</span>`,ok)),cols:2}}
-
 /* ----- shared question builders (used by the curriculum track) ----- */
 function qFromEntry(pre,e){return{key:pre+e[2]+e[3],title:{ar:e[1],en:e[2]},visual:`<div class="em">${e[0]}</div>`,choices:shuffle([e[3],...e[4]]).map(x=>ch(D(x),x===e[3])),cols:2}}
 function dyn(pre,ar,en,yes,no,em){const a=pick(yes);return{key:pre+a[2],title:{ar,en},visual:`<div class="em">${em}</div>`,choices:shuffle([[a,true],...sample(no,3).map(x=>[x,false])]).map(([x,ok])=>ch(()=>`<span class="ic">${x[0]}</span>${dualHTML(x[1]+'|'+x[2])}`,ok)),cols:2}}
@@ -84,7 +57,7 @@ function quran4(){const pool=surahPool(),t=rnd(0,2);
  const s=pick(pool.filter(x=>x.clue));return{key:'q4c:'+s.id,title:{ar:'خمّن السورة من التلميح',en:'Guess the surah from the clue'},visual:()=>`<div class="em">${s.clue.e}</div><div class="vname">${s.clue[state.lang]}</div>`,
   choices:shuffle([s,...sample(pool.filter(x=>x!==s),3)]).map(x=>ch(sname(x),x===s)),cols:2}}
 
-const GEN={math:[null,mathL1,mathL2,mathL3,mathL4],english:[null,eng1,eng2,eng3,eng4],science:[null],arabic:[null,ar1,ar2,ar3,ar4],
+const GEN={math:[null,mathL1,mathL2,mathL3,mathL4],english:[null],science:[null],arabic:[null,ar1,ar2,ar3,ar4],
  quran:[null,()=>quranOrder(1),()=>quranOrder(2),()=>quranOrder(3),quran4]};
 const RECENT={};
 function buildRound(subj,lvl){const n=ROUND_LEN(subj,lvl),used=new Set(),out=[],prev=new Set(RECENT[subj+lvl]||[]);
