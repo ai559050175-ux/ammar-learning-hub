@@ -103,9 +103,9 @@ const TOPIC={
  mfun:{tf:'صح أم خطأ|True or false',rm:'ألغاز: أنا مين؟|Riddles',lp:'اسمع واختر الصورة|Listen and pick',od:'الغريب بين المواد|Odd one out'}};
 const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',arabic:'arabic',quran:'quran'};
 const cleanT=h=>String(typeof h==='function'?h():h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const kk=String(q.key).split(':')[0],t=(TOPIC[S.subj]||{})[kk];let ar,en;
- if(t){[ar,en]=t.split('|')}else{ar=cleanT(q.title&&q.title.ar)||cleanT(q.title);en=cleanT(q.title&&q.title.en)||ar}
- state.stats=state.stats||{};const id=S.subj+'|'+S.lvl+'|'+en,o=state.stats[id]=state.stats[id]||{s:S.subj,l:S.lvl,ar,en,n:0,w:0};o.n++;if(S.tries>0)o.w++;save()}catch(e){}}
+function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const subj=q.msubj||S.subj,lvl=q.mlvl||S.lvl,t=topicOf(subj,q);
+ state.stats=state.stats||{};const id=subj+'|'+lvl+'|'+t.en,o=state.stats[id]=state.stats[id]||{s:subj,l:lvl,ar:t.ar,en:t.en,n:0,w:0};o.n++;if(S.tries>0)o.w++;
+ srsRecord(subj,lvl,q,S.tries===0,dayNumber());save()}catch(e){}}
 /* ---------- parent reset (two steps) ---------- */
 function closeModal(){const m=$('#modal');if(m)m.remove()}
 function parentModal(step,ctx){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';
@@ -114,7 +114,7 @@ function parentModal(step,ctx){closeModal();const m=document.createElement('div'
  else{const a=rnd(11,19),b=rnd(12,19);m.dataset.ans=a+b;m.innerHTML=`<div class="mbox"><h3>🔒 ${L('تأكيد ثانٍ','Second confirmation')}</h3><p>${L('للتأكّد أنّك شخص بالغ، احسب:','To make sure you are a grown-up, solve:')}<br><b class="ltr" style="font-size:34px">${a} + ${b} = ?</b></p><input id="mans" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn" data-act="mclose">${L('إلغاء','Cancel')}</button><button class="btn pri" data-act="mreset">${L('نعم، امسح','Yes, erase')}</button></div></div>`}
  document.body.appendChild(m)}
 const BK='AMMAR1.';
-const mkCode=()=>BK+btoa(unescape(encodeURIComponent(JSON.stringify({prog:state.prog,bonus:state.bonus||0,buddy:state.buddy,examBest:state.examBest||0,stats:state.stats||{}}))));
+const mkCode=()=>BK+btoa(unescape(encodeURIComponent(JSON.stringify({prog:state.prog,bonus:state.bonus||0,buddy:state.buddy,examBest:state.examBest||0,stats:state.stats||{},srs:state.srs||{},mstars:state.mstars||0,daily:state.daily,streak:state.streak,quiz:state.quiz||{}}))));
 function parentMenu(msg){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';
  m.innerHTML=`<div class="mbox pm"><h3>👨‍👩‍👦 ${L('ركن الأهل','Parent corner')}</h3>
  <button class="btn pri" data-act="report" style="width:100%;margin-top:8px">📊 ${L('تقرير للأهل: ماذا يحتاج أن نذاكر؟','Parent report: what to practise?')}</button>
