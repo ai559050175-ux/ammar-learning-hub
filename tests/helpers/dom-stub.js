@@ -1,5 +1,5 @@
 /* Minimal fake browser objects, just enough to run the app's scripts in Node. */
-function makeElement(name) {
+function makeElement(name, hooks) {
   const store = { innerHTML: '', textContent: '', className: '', id: '', value: '', disabled: false, children: [] };
   const classes = new Set();
   const el = new Proxy(function () {}, {
@@ -10,6 +10,7 @@ function makeElement(name) {
       if (p === 'children' || p === 'childNodes') return [];
       if (p === 'nodeType') return 1;
       if (p === 'getBoundingClientRect') return () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 });
+      if (p === 'appendChild' && hooks && hooks.onAppend) return e => { hooks.onAppend(e); return e; };
       if (p === 'select' || p === 'focus' || p === 'remove' || p === 'appendChild' || p === 'setAttribute' || p === 'addEventListener' || p === 'removeEventListener' || p === 'getBBox') return () => {};
       if (p === 'closest' || p === 'querySelector') return () => null;
       if (p === 'querySelectorAll') return () => [];
@@ -24,18 +25,19 @@ function makeElement(name) {
 }
 
 function makeDom() {
+  let lastModal = null;
   const app = makeElement('app'), top = makeElement('top');
   const mem = new Map();
   const localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
   const document = {
-    querySelector(sel) { return sel === '#app' ? app : sel === '#top' ? top : makeElement(sel); },
+    querySelector(sel) { return sel === '#app' ? app : sel === '#top' ? top : sel === '#modal' && lastModal ? lastModal : makeElement(sel); },
     querySelectorAll() { return []; },
     getElementById(id) { return id === 'app' ? app : id === 'top' ? top : null; },
     createElement: makeElement,
     createElementNS: makeElement,
     addEventListener() {},
     documentElement: makeElement('html'),
-    body: makeElement('body'),
+    body: makeElement('body', { onAppend: e => { if (e && e.id === 'modal') lastModal = e; } }),
     hidden: false
   };
   const window = { addEventListener() {}, removeEventListener() {} };

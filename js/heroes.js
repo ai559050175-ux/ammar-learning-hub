@@ -48,12 +48,15 @@ const VEH=[0,2,4,6,7,12];
 const CHEST='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 Q4 6 16 6 Q28 6 28 15Z" fill="#b9783a" stroke="#14213d" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="15" width="24" height="13" rx="2" fill="#8a5424" stroke="#14213d" stroke-width="2"/><rect x="13" y="6" width="6" height="22" fill="#ffd45c" stroke="#14213d" stroke-width="1.6"/><circle cx="16" cy="18" r="2.6" fill="#14213d"/></svg>';
 const medal=(i,cls)=>{const h=HEROES[i],open=h.need<=totalStars(),c=HCAT[h.cat];
  return `<span class="medal ${cls||''} ${open?'':'lock'}" style="--m1:${c[0]};--m2:${c[1]}"><span class="mi ${VEH.includes(i)?'v':''}">${h.svg}</span>${open?'':'<span class="mk">'+CHEST+'</span>'}</span>`};
-function heroPanel(){const t=totalStars(),n=heroN(),b=buddyIdx(),nx=nextHero(),prev=HEROES.filter(h=>h.need<=t).pop().need,pct=nx?Math.round((t-prev)/(nx.need-prev)*100):100;
- return `<section class="hpanel"><div class="hp-top"><button class="hp-buddy" data-act="heroes" aria-label="${L('فريق أبطال عمّار','Ammar’s Hero Squad')}">${medal(b,'xl')}</button>
- <div class="hp-info"><h2>${L('أهلًا يا عمّار! 👋','Hello Ammar! 👋')}</h2><p>${L('بطل اليوم','Hero of the day')}: <b>${state.lang==='ar'?HEROES[b].ar:HEROES[b].en}</b></p>
- <div class="hp-prog"><div class="bar"><i style="width:${pct}%"></i></div><span class="ltr">${nx?`⭐ ${t} / ${nx.need}`:'⭐ '+t}</span></div>
- <div class="hp-next">${nx?L(`ابقَ ${nx.need-t} نجوم لتفتح بطلًا جديدًا!`,`${nx.need-t} more stars to unlock a new hero!`):L('جمعتَ كل الأبطال! 🏆','You collected every hero! 🏆')}</div></div></div>
- <button class="hp-shelf" data-act="heroes" aria-label="${L('كل الأبطال','All heroes')}"><span class="hp-head"><b>🏅 ${L('فريقي','My squad')} <span class="ltr">${n} / ${HEROES.length}</span></b><span>${L('عرض الكل','See all')} ›</span></span><span class="hp-row">${HEROES.map((_,i)=>medal(i,'sm')).join('')}</span></button></section>`}
+function squadStrip(){const n=heroN();return `<button class="hp-shelf" data-act="heroes" aria-label="${L('كل الأبطال','All heroes')}"><span class="hp-head"><b>🏅 ${L('فريقي','My squad')} <span class="ltr">${n} / ${HEROES.length}</span></b><span>${L('عرض الكل','See all')} ›</span></span><span class="hp-row">${HEROES.map((_,i)=>medal(i,'sm')).join('')}</span></button>`}
+function homeCard(){const t=totalStars(),b=buddyIdx(),rp=rankProgress(t),rk=LVN[rp.idx],photo=loadProfilePhoto(),
+ avatar=photo?`<img class="avatar" src="${photo}" alt="">`:medal(b,'xl'),
+ left=rp.next===null?L('أنت في أعلى رتبة! 🎖️','You are at the top rank! 🎖️'):L(`باقي ${N(rp.next-t)} نجمة للرتبة التالية`,`${rp.next-t} stars to the next rank`);
+ return `<section class="homecard"><button class="hc-avatar" data-act="heroes" aria-label="${L('فريق أبطال عمّار','Ammar’s Hero Squad')}">${avatar}<span class="rankbadge">${rk.icon}</span></button>
+ <div class="hc-bubble">${L('أهلًا عمّار!','Hello Ammar!')} 👋</div>
+ <div class="hc-line"><b>${tx(rk)}</b><span class="ltr">⭐ ${t}</span><span class="ltr">🏅 ${totalBadges()}</span></div>
+ <div class="hc-prog"><div class="bar"><i style="width:${rp.pct}%"></i></div><span>${left}</span></div>
+ <div id="missionSlot"></div></section>${squadStrip()}`}
 function renderHeroes(){S={screen:'heroes'};stopSpeech();setTheme({c:'#5b6cff',c2:'#3a43c9'});renderTop();const t=totalStars(),n=heroN(),b=buddyIdx();
  app().innerHTML=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>🏅 ${L('فريق أبطال عمّار','Ammar’s Hero Squad')}</h2><span class="pill small ltr">${n} / ${HEROES.length}</span></div>
  <p class="note" style="margin:0 0 14px;text-align:start">${L('اجمع النجوم لتضمّ أبطالًا جددًا إلى فريقك، واضغط على بطل لتجعله بطل اليوم. وكل بطل يمكنك تلوينه أيضًا 🎨','Collect stars to add new heroes to your squad, and tap one to make it your hero of the day. You can colour every hero too 🎨')}</p>

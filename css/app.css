@@ -252,3 +252,19 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .ptip{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;width:100%;font-size:20px;color:var(--soft);font-weight:bold}
 .sps.w,.spt.w{width:auto;min-width:48px;padding:0 12px;font-size:28px}@media(max-width:640px){.sps.w,.spt.w{min-width:36px;padding:0 8px;font-size:20px;width:auto}}
 .tipnote{background:#fff8d6;border-radius:18px;padding:12px 16px;color:#6b5a1e;text-align:start}
+
+/* ---- home card (identity direction B) ---- */
+.homecard{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:18px 8px 6px}
+.hc-avatar{position:relative;width:132px;height:132px;border-radius:50%;background:#fff;border:6px solid var(--orange);box-shadow:0 6px 0 var(--orange-d);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hc-avatar .avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.hc-avatar .medal.xl{--ms:104px}
+.rankbadge{position:absolute;inset-inline-end:-8px;bottom:-6px;width:48px;height:48px;border-radius:50%;background:#fff;border:4px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:26px}
+.hc-bubble{background:#fff;border-radius:var(--r-card);padding:8px 22px;font-size:28px;font-weight:bold;color:var(--orange-d);box-shadow:var(--shadow-press)}
+.hc-line{display:flex;gap:14px;align-items:center;justify-content:center;font-size:20px;color:var(--soft);font-weight:bold;flex-wrap:wrap}
+.hc-prog{display:flex;align-items:center;gap:12px;width:min(420px,100%);font-size:16px;color:var(--soft);font-weight:bold}
+.hc-prog .bar{flex:1;height:14px;border-radius:9px;background:rgba(255,255,255,.75);overflow:hidden}
+.hc-prog .bar i{display:block;height:100%;min-width:14px;background:linear-gradient(90deg,#ffd34d,var(--orange));border-radius:9px}
+#missionSlot:empty{display:none}
+.homecard+.hp-shelf{margin:14px 0 18px}
+@media(max-width:480px){.top [data-act="voice"],.top .pill.bdg{display:none}}
+.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
