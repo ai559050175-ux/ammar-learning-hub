@@ -19,7 +19,7 @@ function renderHome(){S={screen:'home'};stopSpeech();setTheme();renderTop();
  app().innerHTML=homeCard()+`<div class="grid g4">${visibleSubjects().map(tile).join('')}<button class="card" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
  <div class="note">${L('يُحفظ تقدّم عمّار تلقائيًّا على هذا الجهاز','Ammar’s progress is saved automatically on this device')}</div>`}
 
-function renderLevels(id){const s=ALLS.find(x=>x.id===id);S={screen:'levels',subj:id};stopSpeech();setTheme(s);renderTop();
+function renderLevels(id){if(id==='mission')return renderHome();const s=ALLS.find(x=>x.id===id);S={screen:'levels',subj:id};stopSpeech();setTheme(s);renderTop();
  const rng=id==='quran'?`<div class="toggle"><button data-act="rng" data-v="duha" class="${state.quranRange==='duha'?'on':''}">${L('من الضحى إلى الناس','Ad-Duha → An-Nas')}</button><button data-act="rng" data-v="ala" class="${state.quranRange==='ala'?'on':''}">${L('من الأعلى إلى الناس','Al-A’la → An-Nas')}</button></div>`:'';
  const TOGS=togsFor(id);
  const tog=TOGS.length?`<div class="toggle">${TOGS.map(x=>`<button data-act="subj" data-id="${x[0]}" class="${id===x[0]?'on':''}">${x[1]} ${x[2]}</button>`).join('')}</div>`:'';
@@ -77,14 +77,15 @@ function mClick(side,i,btn){const q=S.qs[S.i],m=S.m;if(!m||S.lock||m.done.has(i)
  else{S.tries++;if(S.exam)(m.bad=m.bad||new Set()).add(li);const p=q.pairs[li];if(p.rev)(S.wr=S.wr||new Map()).set(q.key+p.id,p.rev);SFX.boing();encourage();[lb,rb].forEach(b=>{b.classList.add('shk');setTimeout(()=>b.classList.remove('shk'),500)})}}
 function revHTML(){if(!S.wr||!S.wr.size)return'';S.wrl=[...S.wr.values()];
  return `<div class="qcard" style="margin:14px 0"><div class="title">📝 ${L('كلمات للمراجعة','Words to review')}</div>${S.wrl.map((r,i)=>`<div class="rowc" style="gap:10px;margin:6px 0"><button class="listen" data-act="rvsay" data-i="${i}">🔊</button><div class="ltr" style="flex:1;font-size:24px;text-align:start">${r.e} <b>${r.n}</b> → ${r.a.split(' + ').map(x=>MAR[x]?x+' ('+MAR[x]+')':x).join(' + ')}</div></div>`).join('')}</div>`}
-function renderResult(again){if(S.exam)return renderExamResult(again);const n=S.qs.length,r=S.score/n,stars=r>=.8?3:r>=.5?2:1;if(!again){const h0=heroN();setP(S.subj,S.lvl,stars);const h1=heroN();S.newHero=h1>h0?HEROES[h1-1]:null;SFX.win();confetti()}S.screen='result';renderTop();stopSpeech();
+function renderResult(again){if(S.exam)return renderExamResult(again);const n=S.qs.length,r=S.score/n,stars=r>=.8?3:r>=.5?2:1;if(!again){const h0=heroN();if(S.mission)S.awarded=completeMission(stars,dayNumber());else setP(S.subj,S.lvl,stars);const h1=heroN();S.newHero=h1>h0?HEROES[h1-1]:null;SFX.win();confetti()}S.screen='result';renderTop();stopSpeech();
  const sub=ALLS.find(x=>x.id===S.subj),last=S.lvl>=4;const msg=stars===3?L('مذهل! أنت بطل حقيقي 🏆','Amazing! You are a real champion 🏆'):stars===2?L('عمل رائع! تقترب من النجمة الثالثة ⭐','Great work! The third star is near ⭐'):L('أحسنت! جرّب مرّة أخرى لتجمع نجومًا أكثر 💪','Well done! Try again to collect more stars 💪');
  app().innerHTML=`<div class="result"><div style="font-size:80px">${stars===3?'🏆':'🎉'}</div><h2>${L('انتهت الجولة!','Round complete!')}</h2><div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.25}s;${i<stars?'':'filter:grayscale(1);opacity:.25'}">⭐</span>`).join('')}</div>
  <p>${msg}<br><b>${S.score} / ${n}</b> ${L('إجابات صحيحة من المحاولة الأولى','correct on the first try')}</p>
+ ${S.mission?missionResultNote():''}
  ${S.newHero?`<div class="newhero"><div style="font-weight:bold;color:#d94a4a">🎉 ${L('بطل جديد انضمّ إلى فريقك!','A new hero joined your squad!')}</div>${S.newHero.svg}<h3>${state.lang==='ar'?S.newHero.ar:S.newHero.en}</h3><button class="btn sec" data-act="heroes">🦸 ${L('فريقي','My squad')}</button></div>`:''}
  ${revHTML()}
  ${stars===3&&last?`<p>🏅 ${L('وسام القائد في','Commander badge for')} ${tx(sub.game)}!</p>`:''}
- <div class="acts"><button class="btn pri" data-act="again">🔄 ${L('العب مجدّدًا (أسئلة جديدة)','Play Again (New Questions)')}</button>${last?'':`<button class="btn sec" data-act="next">${L('المستوى التالي','Next Level')} ➜</button>`}<button class="btn" data-act="levels">${L('المستويات','Levels')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
+ <div class="acts"><button class="btn pri" data-act="again">🔄 ${L('العب مجدّدًا (أسئلة جديدة)','Play Again (New Questions)')}</button>${last?'':`<button class="btn sec" data-act="next">${L('المستوى التالي','Next Level')} ➜</button>`}<button class="btn" data-act="levels" ${S.mission?'hidden':''}>${L('المستويات','Levels')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
 
 /* ---- parent report: per-topic accuracy ---- */
 const TOPIC={
@@ -171,8 +172,8 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'cclear':COL.all[COL.pic]={};if(COL.hist)COL.hist[COL.pic]=[];if(COL.cel)COL.cel[COL.pic]=0;renderColor();break;
   case 'subj':SFX.tap();renderLevels(t.dataset.id);break;
   case 'lvl':SFX.tap();startRound(S.subj,+t.dataset.l);break;
-  case 'levels':renderLevels(S.subj);break;
-  case 'back':stopSpeech();renderLevels(S.subj);break;
+  case 'levels':S.mission?renderHome():renderLevels(S.subj);break;
+  case 'back':stopSpeech();S.mission?renderHome():renderLevels(S.subj);break;
   case 'ch':answer(+t.dataset.i);break;
   case 'rvsay':{const r=S.wrl[+t.dataset.i];speakSeq([r.n,...r.a.split(' + ')]);break}
   case 'exam':SFX.tap();startExam();break
@@ -190,7 +191,8 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'vc':pickVerse(+t.dataset.n);break;
   case 'listen':{const q=S.qs[S.i];if(q&&q.speak){if(!speak(q.speak.t,q.speak.l,q.speak.r))toast(L('الصوت غير متاح على هذا الجهاز','Sound is not available on this device'),true)}break}
   case 'hint':{const q=S.qs[S.i],ex=q.items[Math.min(S.ord.placed,q.items.length-1)];if(!speak(ex.t,'ar-SA',.65))toast(L('الصوت غير متاح — انظر إلى أرقام الآيات 👀','Sound not available — look at the verse numbers 👀'),true);break}
-  case 'again':startRound(S.subj,S.lvl);break;
+  case 'mission':SFX.tap();startMission();break;
+  case 'again':S.mission?startMission():startRound(S.subj,S.lvl);break;
   case 'next':startRound(S.subj,S.lvl+1);break;
   case 'rng':state.quranRange=t.dataset.v;save();SFX.tap();renderLevels('quran');break;
   case 'lang':state.lang=state.lang==='ar'?'en':'ar';save();applyLang();rerender();break;

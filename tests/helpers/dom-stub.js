@@ -26,6 +26,7 @@ function makeElement(name, hooks) {
 
 function makeDom() {
   let lastModal = null;
+  const listeners = {};
   const app = makeElement('app'), top = makeElement('top');
   const mem = new Map();
   const localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
@@ -35,7 +36,7 @@ function makeDom() {
     getElementById(id) { return id === 'app' ? app : id === 'top' ? top : null; },
     createElement: makeElement,
     createElementNS: makeElement,
-    addEventListener() {},
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
     documentElement: makeElement('html'),
     body: makeElement('body', { onAppend: e => { if (e && e.id === 'modal') lastModal = e; } }),
     hidden: false
@@ -43,7 +44,7 @@ function makeDom() {
   const window = { addEventListener() {}, removeEventListener() {} };
   window.window = window;
   class Audio { constructor() { this.src = ''; } play() { return Promise.resolve(); } pause() {} load() {} }
-  return { document, window, localStorage, Audio, app, getAppHtml: () => app.innerHTML };
+  return { document, window, localStorage, Audio, app, listeners, getAppHtml: () => app.innerHTML };
 }
 
 module.exports = { makeDom };

@@ -56,7 +56,7 @@ function homeCard(){const t=totalStars(),b=buddyIdx(),rp=rankProgress(t),rk=LVN[
  <div class="hc-bubble">${L('أهلًا عمّار!','Hello Ammar!')} 👋</div>
  <div class="hc-line"><b>${tx(rk)}</b><span class="ltr">⭐ ${t}</span><span class="ltr">🏅 ${totalBadges()}</span></div>
  <div class="hc-prog"><div class="bar"><i style="width:${rp.pct}%"></i></div><span>${left}</span></div>
- <div id="missionSlot"></div></section>${squadStrip()}`}
+ <div id="missionSlot">${missionSlotHTML()}</div></section>${squadStrip()}`}
 function renderHeroes(){S={screen:'heroes'};stopSpeech();setTheme({c:'#5b6cff',c2:'#3a43c9'});renderTop();const t=totalStars(),n=heroN(),b=buddyIdx();
  app().innerHTML=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>🏅 ${L('فريق أبطال عمّار','Ammar’s Hero Squad')}</h2><span class="pill small ltr">${n} / ${HEROES.length}</span></div>
  <p class="note" style="margin:0 0 14px;text-align:start">${L('اجمع النجوم لتضمّ أبطالًا جددًا إلى فريقك، واضغط على بطل لتجعله بطل اليوم. وكل بطل يمكنك تلوينه أيضًا 🎨','Collect stars to add new heroes to your squad, and tap one to make it your hero of the day. You can colour every hero too 🎨')}</p>

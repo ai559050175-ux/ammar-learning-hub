@@ -270,3 +270,8 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .phc{width:280px;height:280px;max-width:100%;border-radius:50%;touch-action:none;background:#e9eef8;display:block;margin:10px auto;border:6px solid var(--orange);cursor:grab}
 .pnote{margin:6px 4px 0;font-size:15px;color:var(--soft);text-align:start}
+.mission{display:flex;flex-direction:column;gap:4px;align-items:center;width:100%;min-height:var(--tap);padding:14px 18px;border-radius:var(--r-card);background:var(--orange-d);color:#fff;font-size:22px;box-shadow:0 5px 0 #b8420f;cursor:pointer}
+.mission small{font-size:16px;opacity:1}
+.mission.done{background:#1c8a5a;box-shadow:0 5px 0 #14663f}
+.mnote{font-weight:bold;color:var(--orange-d);margin:6px 0}
+#missionSlot{width:min(420px,100%)}

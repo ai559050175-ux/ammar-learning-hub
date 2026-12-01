@@ -6,7 +6,7 @@ const FOCUSG=[
  {id:'punct',icon:'✍️',c:'#a66cff',c2:'#7b3fe4',name:{ar:'الجمل وعلامات الترقيم',en:'Sentences & Punctuation'},game:{ar:'ورشة كتابة الجمل',en:'Sentence Workshop'}},
  {id:'mfocus',icon:'🧮',c:'#4d9bff',c2:'#2f6fe0',name:{ar:'فردي/زوجي وأطول/أقصر',en:'Odd/Even & Length'},game:{ar:'تحدّي الزوجي والفردي والطول',en:'Odd/Even & Length Challenge'}}
 ];
-ALLS.push(...FOCUSG);
+ALLS.push(...FOCUSG,MISSION);
 const GROUPS={science:['science','body','mats','mspell','mfun','props','wthr'],english:['english','punct'],math:['math','mfocus']};
 function togsFor(id){
  if(GROUPS.science.includes(id))return [['science','🔬',L('مختبر العلوم','Science Lab')],['body','🧒',L('جسم الإنسان','Human Body')],['mats','🧱',L('مراجعة المواد','Materials')],['props','🧪',L('الخصائص','Properties')],['wthr','🌦️',L('الطقس والنباتات','Weather & Plants')],['mspell','✍️',L('تهجئة','Spelling')],['mfun','🎲',L('ألعاب','Games')]];

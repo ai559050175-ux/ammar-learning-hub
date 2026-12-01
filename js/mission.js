@@ -26,3 +26,18 @@ function genForTopic(c,used){
 function buildMission(today,n){n=n||10;const cands=missionCandidates(today),used=new Set(),out=[];
  for(let i=0;i<n;i++){const c=cands[i%cands.length],q=genForTopic(c,used);used.add(q.key);q.mtopic=topicOf(c.subj,q);q.msubj=c.subj;q.mlvl=c.lvl;out.push(q)}
  return out}
+
+/* ---------- daily mission: stars, streak, home slot, flow ---------- */
+const MISSION={id:'mission',icon:'🚨',c:'#ff7a3d',c2:'#e85d1c',name:{ar:'مهمة اليوم',en:"Today's Mission"},game:{ar:'مهمة اليوم',en:"Today's Mission"}};
+function missionStatus(today){const d=state.daily,s=state.streak,vis=visibleIds();
+ return{doneToday:!!(d&&d.day===today&&d.done),dueCount:srsDue(today).filter(e=>vis.includes(e.subj)).length,streak:s&&s.last>=today-1?s.n:0}}
+function completeMission(stars,today){const d=state.daily;if(d&&(d.day>today||(d.day===today&&d.done)))return 0;
+ state.mstars=(state.mstars||0)+stars;state.daily={day:today,done:true,stars};
+ const s=state.streak;state.streak={last:today,n:s&&s.last===today-1?s.n+1:(s&&s.last===today?s.n:1)};save();return stars}
+function missionSlotHTML(){const st=missionStatus(dayNumber()),fire=st.streak>=2?`<span class="ltr">🔥 ${st.streak}</span>`:'',
+ sub=st.dueCount?L(`${N(st.dueCount)} موضوعات للمراجعة`,`${st.dueCount} topics to review`):L('تدريب على نقاط الضعف','Practice on your weak spots');
+ return st.doneToday
+  ?`<button class="mission done" data-act="mission"><b>✅ ${L('تمّت مهمة اليوم','Today’s mission is done')}</b><small>${L('العب مرة أخرى للتدريب (بدون نجوم إضافية)','Play again for practice (no extra stars)')} ${fire}</small></button>`
+  :`<button class="mission" data-act="mission"><b>🚨 ${L('ابدأ مهمة اليوم','Start today’s mission')}</b><small>${sub} ${fire}</small></button>`}
+function missionResultNote(){return `<p class="mnote">${S.awarded>0?L(`حصلت على ⭐ ${N(S.awarded)} من مهمة اليوم!`,`You earned ⭐ ${S.awarded} from today’s mission!`):L('مهمة اليوم تمّت من قبل — هذه الجولة للتدريب فقط','Today’s mission was already done — this round is just practice')}</p>`}
+function startMission(){const qs=buildMission(dayNumber());setTheme(MISSION);S={screen:'play',subj:'mission',lvl:4,qs,i:0,score:0,lock:false,mission:true};renderPlay()}
