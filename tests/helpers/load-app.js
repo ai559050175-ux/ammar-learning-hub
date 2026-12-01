@@ -40,6 +40,8 @@ function loadApp(opts = {}) {
   return {
     run: code => vm.runInContext(code, ctx),
     html: () => dom.getAppHtml(),
+    /* simulate a tap on an element with data-act (and optional dataset fields) */
+    click: (act, data = {}) => { const el = { dataset: { act, ...data } }; for (const fn of dom.listeners.click || []) fn({ target: { closest: () => el } }); },
     errors
   };
 }

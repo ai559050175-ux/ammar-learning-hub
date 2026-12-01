@@ -17,9 +17,10 @@ function renderHome(){S={screen:'home'};stopSpeech();setTheme();renderTop();
  const tile=s=>{const gr=(typeof GROUPS!=='undefined'&&GROUPS[s.id])||[s.id],sc=gr.reduce((n,x)=>n+subjStars(x),0),mx=gr.length*12;
   return `<button class="card" data-act="subj" data-id="${s.id}" style="--c:${s.c};--c2:${s.c2}"><div class="big">${s.icon}</div><h3>${tx(s.name)}</h3><div class="g">${tx(s.game)}</div><div class="pr"><span>⭐</span><span class="ltr">${sc} / ${mx}</span><span class="bar"><i style="width:${Math.round(sc/mx*100)}%"></i></span></div></button>`};
  app().innerHTML=homeCard()+`<div class="grid g4">${visibleSubjects().map(tile).join('')}<button class="card" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
+ <button class="btn" data-act="quizmenu" style="width:100%;margin-top:14px">📝 ${L('اختبارات تجريبية مثل المدرسة','Mock quizzes like school')}</button>
  <div class="note">${L('يُحفظ تقدّم عمّار تلقائيًّا على هذا الجهاز','Ammar’s progress is saved automatically on this device')}</div>`}
 
-function renderLevels(id){const s=ALLS.find(x=>x.id===id);S={screen:'levels',subj:id};stopSpeech();setTheme(s);renderTop();
+function renderLevels(id){if(id==='mission')return renderHome();const s=ALLS.find(x=>x.id===id);S={screen:'levels',subj:id};stopSpeech();setTheme(s);renderTop();
  const rng=id==='quran'?`<div class="toggle"><button data-act="rng" data-v="duha" class="${state.quranRange==='duha'?'on':''}">${L('من الضحى إلى الناس','Ad-Duha → An-Nas')}</button><button data-act="rng" data-v="ala" class="${state.quranRange==='ala'?'on':''}">${L('من الأعلى إلى الناس','Al-A’la → An-Nas')}</button></div>`:'';
  const TOGS=togsFor(id);
  const tog=TOGS.length?`<div class="toggle">${TOGS.map(x=>`<button data-act="subj" data-id="${x[0]}" class="${id===x[0]?'on':''}">${x[1]} ${x[2]}</button>`).join('')}</div>`:'';
@@ -30,7 +31,7 @@ ${id==='mats'?`<button class="btn pri" data-act="exam" style="margin-top:14px;wi
  <div class="note">${L('كل المستويات مفتوحة — الأسئلة تتغيّر في كل مرّة 🎲','All levels are open — questions change every time 🎲')}</div>`}
 
 function startRound(subj,lvl){const sub=ALLS.find(x=>x.id===subj);setTheme(sub);S={screen:'play',subj,lvl,qs:buildRound(subj,lvl),i:0,score:0,lock:false};renderPlay()}
-function dotsHTML(){return `<div class="dots">${S.qs.map((q,i)=>`<i class="${i<S.i?'done':i===S.i?'cur':''}"></i>`).join('')}</div>`}
+function dotsHTML(){const n=S.qs.length;if(n>8)return `<div class="dots compact"><span class="ltr">${Math.min(S.i+1,n)} / ${n}</span><span class="pbar"><i style="width:${Math.round(S.i/n*100)}%"></i></span></div>`;return `<div class="dots">${S.qs.map((q,i)=>`<i class="${i<S.i?'done':i===S.i?'cur':''}"></i>`).join('')}</div>`}
 function listenHTML(q){if(!q.speak)return '';return `<div class="rowc"><button class="listen" data-act="listen">🔊 ${L('استمع','Listen')}</button>${!canSpeak()&&q.fallback?`<span class="fb">${L('الصوت غير متاح — الكلمة:','Sound not available — it says:')} ${q.fallback}</span>`:''}</div>`}
 function renderPlay(){const q=S.qs[S.i];S.lock=false;S.tries=0;renderTop();clearTimeout(S.idle);S.idle=setTimeout(()=>{if(S.qs&&S.qs[S.i]===q&&S.screen==='play'&&!S.lock&&!S.tries&&!S.exam)cueAttn()},15000);
  const head=`<div class="playtop"><button class="btn mini" data-act="back">✕</button>${dotsHTML()}${S.exam?`<div class="pill" id="ext" style="min-height:56px;font-size:20px">⏱ ${fmtT()}</div>`:`<div class="pill" style="min-height:56px;font-size:22px">⭐ ${S.score}</div>`}</div>`;
@@ -63,7 +64,7 @@ function answer(i){if(S.lock)return;const q=S.qs[S.i],c=q.choices[i],el=document
 function pickVerse(n){if(S.lock)return;const q=S.qs[S.i],o=S.ord,exp=q.items[o.placed];
  if(exp.n===n){SFX.place();o.placed++;if(o.placed===q.items.length){S.lock=true;renderOrder();if(!o.mis)S.score++;SFX.ok();praise();setTimeout(nextQ,1700)}else renderOrder()}
  else{o.mis++;SFX.boing();encourage();const el=document.querySelector(`.vcard[data-n="${n}"]`);if(el){el.classList.add('wrong');}scaffold(q,o.mis,()=>document.querySelector(`.vcard[data-n="${exp.n}"]`))}}
-function nextQ(){if(S.screen!=='play')return;recStat();S.i++;S.i>=S.qs.length?(S.exam?renderExamResult():renderResult()):renderPlay()}
+function nextQ(){if(S.screen!=='play')return;recStat();S.i++;S.i>=S.qs.length?(S.quiz?renderQuizResult():S.exam?renderExamResult():renderResult()):renderPlay()}
 
 function confetti(){const em=['⭐','🎉','🌟','✨','🎈','🍬','💫'];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='conf';d.textContent=pick(em);d.style.left=rnd(0,98)+'%';d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}}
 const MPAL=["#e8590c","#1c7ed6","#2f9e44","#ae3ec9"];
@@ -77,14 +78,15 @@ function mClick(side,i,btn){const q=S.qs[S.i],m=S.m;if(!m||S.lock||m.done.has(i)
  else{S.tries++;if(S.exam)(m.bad=m.bad||new Set()).add(li);const p=q.pairs[li];if(p.rev)(S.wr=S.wr||new Map()).set(q.key+p.id,p.rev);SFX.boing();encourage();[lb,rb].forEach(b=>{b.classList.add('shk');setTimeout(()=>b.classList.remove('shk'),500)})}}
 function revHTML(){if(!S.wr||!S.wr.size)return'';S.wrl=[...S.wr.values()];
  return `<div class="qcard" style="margin:14px 0"><div class="title">📝 ${L('كلمات للمراجعة','Words to review')}</div>${S.wrl.map((r,i)=>`<div class="rowc" style="gap:10px;margin:6px 0"><button class="listen" data-act="rvsay" data-i="${i}">🔊</button><div class="ltr" style="flex:1;font-size:24px;text-align:start">${r.e} <b>${r.n}</b> → ${r.a.split(' + ').map(x=>MAR[x]?x+' ('+MAR[x]+')':x).join(' + ')}</div></div>`).join('')}</div>`}
-function renderResult(again){if(S.exam)return renderExamResult(again);const n=S.qs.length,r=S.score/n,stars=r>=.8?3:r>=.5?2:1;if(!again){const h0=heroN();setP(S.subj,S.lvl,stars);const h1=heroN();S.newHero=h1>h0?HEROES[h1-1]:null;SFX.win();confetti()}S.screen='result';renderTop();stopSpeech();
+function renderResult(again){if(S.quiz)return renderQuizResult(again);if(S.exam)return renderExamResult(again);const n=S.qs.length,r=S.score/n,stars=r>=.8?3:r>=.5?2:1;if(!again){const h0=heroN();if(S.mission)S.awarded=completeMission(stars,dayNumber());else setP(S.subj,S.lvl,stars);const h1=heroN();S.newHero=h1>h0?HEROES[h1-1]:null;SFX.win();confetti()}S.screen='result';renderTop();stopSpeech();
  const sub=ALLS.find(x=>x.id===S.subj),last=S.lvl>=4;const msg=stars===3?L('مذهل! أنت بطل حقيقي 🏆','Amazing! You are a real champion 🏆'):stars===2?L('عمل رائع! تقترب من النجمة الثالثة ⭐','Great work! The third star is near ⭐'):L('أحسنت! جرّب مرّة أخرى لتجمع نجومًا أكثر 💪','Well done! Try again to collect more stars 💪');
  app().innerHTML=`<div class="result"><div style="font-size:80px">${stars===3?'🏆':'🎉'}</div><h2>${L('انتهت الجولة!','Round complete!')}</h2><div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.25}s;${i<stars?'':'filter:grayscale(1);opacity:.25'}">⭐</span>`).join('')}</div>
  <p>${msg}<br><b>${S.score} / ${n}</b> ${L('إجابات صحيحة من المحاولة الأولى','correct on the first try')}</p>
+ ${S.mission?missionResultNote():''}
  ${S.newHero?`<div class="newhero"><div style="font-weight:bold;color:#d94a4a">🎉 ${L('بطل جديد انضمّ إلى فريقك!','A new hero joined your squad!')}</div>${S.newHero.svg}<h3>${state.lang==='ar'?S.newHero.ar:S.newHero.en}</h3><button class="btn sec" data-act="heroes">🦸 ${L('فريقي','My squad')}</button></div>`:''}
  ${revHTML()}
  ${stars===3&&last?`<p>🏅 ${L('وسام القائد في','Commander badge for')} ${tx(sub.game)}!</p>`:''}
- <div class="acts"><button class="btn pri" data-act="again">🔄 ${L('العب مجدّدًا (أسئلة جديدة)','Play Again (New Questions)')}</button>${last?'':`<button class="btn sec" data-act="next">${L('المستوى التالي','Next Level')} ➜</button>`}<button class="btn" data-act="levels">${L('المستويات','Levels')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
+ <div class="acts"><button class="btn pri" data-act="again">🔄 ${L('العب مجدّدًا (أسئلة جديدة)','Play Again (New Questions)')}</button>${last?'':`<button class="btn sec" data-act="next">${L('المستوى التالي','Next Level')} ➜</button>`}<button class="btn" data-act="levels" ${S.mission?'hidden':''}>${L('المستويات','Levels')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
 
 /* ---- parent report: per-topic accuracy ---- */
 const TOPIC={
@@ -103,9 +105,9 @@ const TOPIC={
  mfun:{tf:'صح أم خطأ|True or false',rm:'ألغاز: أنا مين؟|Riddles',lp:'اسمع واختر الصورة|Listen and pick',od:'الغريب بين المواد|Odd one out'}};
 const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',arabic:'arabic',quran:'quran'};
 const cleanT=h=>String(typeof h==='function'?h():h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const kk=String(q.key).split(':')[0],t=(TOPIC[S.subj]||{})[kk];let ar,en;
- if(t){[ar,en]=t.split('|')}else{ar=cleanT(q.title&&q.title.ar)||cleanT(q.title);en=cleanT(q.title&&q.title.en)||ar}
- state.stats=state.stats||{};const id=S.subj+'|'+S.lvl+'|'+en,o=state.stats[id]=state.stats[id]||{s:S.subj,l:S.lvl,ar,en,n:0,w:0};o.n++;if(S.tries>0)o.w++;save()}catch(e){}}
+function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const subj=q.msubj||S.subj,lvl=q.mlvl||S.lvl,t=topicOf(subj,q);
+ state.stats=state.stats||{};const id=subj+'|'+lvl+'|'+t.en,o=state.stats[id]=state.stats[id]||{s:subj,l:lvl,ar:t.ar,en:t.en,n:0,w:0};o.n++;if(S.tries>0)o.w++;
+ srsRecord(subj,lvl,q,S.tries===0,dayNumber());save()}catch(e){}}
 /* ---------- parent reset (two steps) ---------- */
 function closeModal(){const m=$('#modal');if(m)m.remove()}
 function parentModal(step,ctx){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';
@@ -114,7 +116,7 @@ function parentModal(step,ctx){closeModal();const m=document.createElement('div'
  else{const a=rnd(11,19),b=rnd(12,19);m.dataset.ans=a+b;m.innerHTML=`<div class="mbox"><h3>🔒 ${L('تأكيد ثانٍ','Second confirmation')}</h3><p>${L('للتأكّد أنّك شخص بالغ، احسب:','To make sure you are a grown-up, solve:')}<br><b class="ltr" style="font-size:34px">${a} + ${b} = ?</b></p><input id="mans" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn" data-act="mclose">${L('إلغاء','Cancel')}</button><button class="btn pri" data-act="mreset">${L('نعم، امسح','Yes, erase')}</button></div></div>`}
  document.body.appendChild(m)}
 const BK='AMMAR1.';
-const mkCode=()=>BK+btoa(unescape(encodeURIComponent(JSON.stringify({prog:state.prog,bonus:state.bonus||0,buddy:state.buddy,examBest:state.examBest||0,stats:state.stats||{}}))));
+const mkCode=()=>BK+btoa(unescape(encodeURIComponent(JSON.stringify({prog:state.prog,bonus:state.bonus||0,buddy:state.buddy,examBest:state.examBest||0,stats:state.stats||{},srs:state.srs||{},mstars:state.mstars||0,daily:state.daily,streak:state.streak,quiz:state.quiz||{}}))));
 function parentMenu(msg){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';
  m.innerHTML=`<div class="mbox pm"><h3>👨‍👩‍👦 ${L('ركن الأهل','Parent corner')}</h3>
  <button class="btn pri" data-act="report" style="width:100%;margin-top:8px">📊 ${L('تقرير للأهل: ماذا يحتاج أن نذاكر؟','Parent report: what to practise?')}</button>
@@ -134,7 +136,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const st=Object.values(state.stats||{}),ar=state.lang==='ar',lbl=o=>ar?o.ar:o.en;
  const tot=st.reduce((a,o)=>a+o.n,0),wr=st.reduce((a,o)=>a+o.w,0),acc=tot?Math.round((tot-wr)/tot*100):0;
  const head=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>📊 ${L('تقرير للأهل','Parent report')}</h2><button class="btn mini rp-print" data-act="rprint">🖨️ ${L('طباعة','Print')}</button></div>`;
- if(!tot){app().innerHTML=head+focusCard()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
+ if(!tot){app().innerHTML=head+focusCard()+reportCardsHTML()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
  const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
  const grp=Object.keys(SUBGRP).reduce((m,k)=>(m[SUBGRP[k]]=1,m),{}),groups=Object.keys(grp);
  const bySub=groups.map(g=>{const a=st.filter(o=>SUBGRP[o.s]===g),n=a.reduce((x,o)=>x+o.n,0),w=a.reduce((x,o)=>x+o.w,0);return{g,n,w,acc:n?Math.round((n-w)/n*100):null}}).filter(x=>x.n);
@@ -144,7 +146,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const bar=(pct,cls)=>`<span class="rbar ${cls||''}"><i style="width:${pct}%"></i></span>`;
  const row=t=>{const pct=Math.round(t.rate*100);return `<div class="rrow"><div class="rt"><b>${lbl(t)}</b><span class="rchip">${sub(t.g)}</span></div><div class="rm">${bar(pct,pct>=50?'hi':'mid')}<span>${L(`أخطأ في ${t.w} من ${t.n} (${pct}٪)`,`missed ${t.w} of ${t.n} (${pct}%)`)}</span></div></div>`};
  app().innerHTML=head+`<div class="rsum"><div><b class="ltr">${tot}</b><span>${L('سؤالًا أجاب عنه','questions answered')}</span></div><div><b class="ltr">${acc}%</b><span>${L('صحيحة من أول محاولة','right on the first try')}</span></div><div><b class="ltr">${weak.length}</b><span>${L('موضوعات تحتاج مذاكرة','topics to practise')}</span></div></div>
- ${focusCard()}
+ ${focusCard()}${reportCardsHTML()}
  <h3 class="sech">🎯 ${L('ذاكر معه هذه الموضوعات','Practise these topics together')}</h3>
  <div class="rcard">${weak.length?weak.slice(0,10).map(row).join(''):`<p class="rok">🎉 ${L('لا توجد موضوعات ضعيفة حاليًا. أحسن عمّار!','No weak topics right now. Well done, Ammar!')}</p>`}</div>
  ${weak.length?`<p class="note" style="text-align:start">${L('الموضوعات التي أخطأ فيها في ٣٠٪ أو أكثر من الأسئلة (بعد ٣ أسئلة على الأقل). الأحمر معناه ٥٠٪ فأكثر. جرّب شرح الفكرة بالأشياء الحقيقية ثم العب الجولة معه.','Topics missed in 30% or more of the questions (after at least 3 questions). Red means 50% or more. Try explaining the idea with real objects, then play the round together.')}</p>`:''}
@@ -171,8 +173,11 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'cclear':COL.all[COL.pic]={};if(COL.hist)COL.hist[COL.pic]=[];if(COL.cel)COL.cel[COL.pic]=0;renderColor();break;
   case 'subj':SFX.tap();renderLevels(t.dataset.id);break;
   case 'lvl':SFX.tap();startRound(S.subj,+t.dataset.l);break;
-  case 'levels':renderLevels(S.subj);break;
-  case 'back':stopSpeech();renderLevels(S.subj);break;
+  case 'levels':S.mission?renderHome():renderLevels(S.subj);break;
+  case 'back':stopSpeech();S.mission?renderHome():S.quiz?renderQuizMenu():renderLevels(S.subj);break;
+  case 'quizmenu':SFX.tap();renderQuizMenu();break;
+  case 'quiz':SFX.tap();startQuiz(t.dataset.id);break;
+  case 'quizagain':SFX.tap();startQuiz(S.quiz);break;
   case 'ch':answer(+t.dataset.i);break;
   case 'rvsay':{const r=S.wrl[+t.dataset.i];speakSeq([r.n,...r.a.split(' + ')]);break}
   case 'exam':SFX.tap();startExam();break
@@ -190,7 +195,8 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'vc':pickVerse(+t.dataset.n);break;
   case 'listen':{const q=S.qs[S.i];if(q&&q.speak){if(!speak(q.speak.t,q.speak.l,q.speak.r))toast(L('الصوت غير متاح على هذا الجهاز','Sound is not available on this device'),true)}break}
   case 'hint':{const q=S.qs[S.i],ex=q.items[Math.min(S.ord.placed,q.items.length-1)];if(!speak(ex.t,'ar-SA',.65))toast(L('الصوت غير متاح — انظر إلى أرقام الآيات 👀','Sound not available — look at the verse numbers 👀'),true);break}
-  case 'again':startRound(S.subj,S.lvl);break;
+  case 'mission':SFX.tap();startMission();break;
+  case 'again':S.mission?startMission():startRound(S.subj,S.lvl);break;
   case 'next':startRound(S.subj,S.lvl+1);break;
   case 'rng':state.quranRange=t.dataset.v;save();SFX.tap();renderLevels('quran');break;
   case 'lang':state.lang=state.lang==='ar'?'en':'ar';save();applyLang();rerender();break;
@@ -221,6 +227,7 @@ function rerender(){
  else if(S.screen==='levels')renderLevels(S.subj);
  else if(S.screen==='play'){const q=S.qs[S.i],lock=S.lock,tries=S.tries,ord=S.ord;renderPlay();S.lock=lock;S.tries=tries;if(q.kind==='order'){S.ord=ord;renderOrder()}}
  else if(S.screen==='result')renderResult(true);
+ else if(S.screen==='quizmenu')renderQuizMenu()
  else if(S.screen==='funhub')renderFunHub();
  else if(S.screen==='heroes')renderHeroes();
  else if(S.screen==='report')renderReport();

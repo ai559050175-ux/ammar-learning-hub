@@ -10,8 +10,13 @@ function sanitizeState(o){const r=Object.assign({},o),num=(v,d)=>(typeof v==='nu
  if('examBest' in r)r.examBest=Math.max(0,num(r.examBest,0));
  if('buddy' in r&&!Number.isInteger(r.buddy))delete r.buddy;
  if('sound' in r)r.sound=r.sound!==false;
+ if('mstars' in r)r.mstars=Math.max(0,Math.floor(num(r.mstars,0)));
+ if('srs' in r){const t={};if(obj(r.srs))Object.keys(r.srs).forEach(k=>{const e=r.srs[k];if(obj(e)&&typeof e.subj==='string'&&typeof e.en==='string')t[k]={subj:e.subj,lvl:Math.max(1,Math.min(4,Math.floor(num(e.lvl,1)))),ar:String(e.ar||e.en),en:e.en,box:Math.max(1,Math.min(5,Math.floor(num(e.box,1)))),due:Math.floor(num(e.due,0)),seen:Math.max(0,Math.floor(num(e.seen,0))),miss:Math.max(0,Math.floor(num(e.miss,0)))}});r.srs=t}
+ if('daily' in r){const d=r.daily;if(obj(d)&&Number.isFinite(+d.day)&&typeof d.day==='number')r.daily={day:Math.floor(d.day),done:d.done===true,stars:Math.max(0,Math.min(3,Math.floor(num(d.stars,0))))};else delete r.daily}
+ if('streak' in r){const d=r.streak;if(obj(d)&&typeof d.last==='number'&&Number.isFinite(d.last))r.streak={last:Math.floor(d.last),n:Math.max(0,Math.floor(num(d.n,0)))};else delete r.streak}
+ if('quiz' in r){const t={};if(obj(r.quiz))Object.keys(r.quiz).forEach(k=>{const e=r.quiz[k];if(!obj(e))return;const mx=Math.max(1,Math.floor(num(e.max,1)));t[k]={max:mx,best:Math.max(0,Math.min(mx,Math.floor(num(e.best,0)))),last:Math.max(0,Math.min(mx,Math.floor(num(e.last,0)))),at:Math.floor(num(e.at,0))}});r.quiz=t}
  return r}
-function restoreFromCode(v){try{v=String(v||'').trim();if(!v.startsWith(BK))return false;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(BK.length)))));if(!o||typeof o!=='object'||Array.isArray(o)||!o.prog||typeof o.prog!=='object'||Array.isArray(o.prog))return false;const c=sanitizeState({prog:o.prog,bonus:o.bonus,buddy:o.buddy,examBest:o.examBest,stats:o.stats||{}});state.prog=c.prog;state.bonus=c.bonus||0;state.buddy=c.buddy;state.examBest=c.examBest||0;state.stats=c.stats||{};save();return true}catch(e){return false}}
+function restoreFromCode(v){try{v=String(v||'').trim();if(!v.startsWith(BK))return false;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(BK.length)))));if(!o||typeof o!=='object'||Array.isArray(o)||!o.prog||typeof o.prog!=='object'||Array.isArray(o.prog))return false;const c=sanitizeState({prog:o.prog,bonus:o.bonus,buddy:o.buddy,examBest:o.examBest,stats:o.stats||{},srs:o.srs||{},mstars:o.mstars||0,daily:o.daily,streak:o.streak,quiz:o.quiz||{}});state.prog=c.prog;state.bonus=c.bonus||0;state.buddy=c.buddy;state.examBest=c.examBest||0;state.stats=c.stats||{};state.srs=c.srs||{};state.mstars=c.mstars||0;state.quiz=c.quiz||{};if(c.daily)state.daily=c.daily;else delete state.daily;if(c.streak)state.streak=c.streak;else delete state.streak;save();return true}catch(e){return false}}
 (function load(){try{const r=localStorage.getItem(LS_KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object'&&!Array.isArray(o))Object.assign(state,sanitizeState(o))}}catch(e){}})();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
@@ -96,6 +101,6 @@ const ROUND_LEN=(s,l)=>s==='quran'?5:(s==='mats'&&l===4)?10:6;
 const getP=(s,l)=>(state.prog[s]&&state.prog[s][l])||{stars:0,plays:0};
 function setP(s,l,stars){state.prog[s]=state.prog[s]||{};const p=getP(s,l);state.prog[s][l]={stars:Math.max(p.stars,stars),plays:p.plays+1};save()}
 const subjStars=s=>[1,2,3,4].reduce((n,l)=>n+getP(s,l).stars,0);
-const totalStars=()=>ALLS.reduce((n,s)=>n+subjStars(s.id),0)+(state.bonus||0);
+const totalStars=()=>ALLS.reduce((n,s)=>n+subjStars(s.id),0)+(state.bonus||0)+(state.mstars||0);
 const totalBadges=()=>ALLS.reduce((n,s)=>n+[1,2,3,4].filter(l=>getP(s.id,l).stars>=3).length,0);
 
