@@ -31,7 +31,7 @@ ${id==='mats'?`<button class="btn pri" data-act="exam" style="margin-top:14px;wi
  <div class="note">${L('كل المستويات مفتوحة — الأسئلة تتغيّر في كل مرّة 🎲','All levels are open — questions change every time 🎲')}</div>`}
 
 function startRound(subj,lvl){const sub=ALLS.find(x=>x.id===subj);setTheme(sub);S={screen:'play',subj,lvl,qs:buildRound(subj,lvl),i:0,score:0,lock:false};renderPlay()}
-function dotsHTML(){return `<div class="dots">${S.qs.map((q,i)=>`<i class="${i<S.i?'done':i===S.i?'cur':''}"></i>`).join('')}</div>`}
+function dotsHTML(){const n=S.qs.length;if(n>8)return `<div class="dots compact"><span class="ltr">${Math.min(S.i+1,n)} / ${n}</span><span class="pbar"><i style="width:${Math.round(S.i/n*100)}%"></i></span></div>`;return `<div class="dots">${S.qs.map((q,i)=>`<i class="${i<S.i?'done':i===S.i?'cur':''}"></i>`).join('')}</div>`}
 function listenHTML(q){if(!q.speak)return '';return `<div class="rowc"><button class="listen" data-act="listen">🔊 ${L('استمع','Listen')}</button>${!canSpeak()&&q.fallback?`<span class="fb">${L('الصوت غير متاح — الكلمة:','Sound not available — it says:')} ${q.fallback}</span>`:''}</div>`}
 function renderPlay(){const q=S.qs[S.i];S.lock=false;S.tries=0;renderTop();clearTimeout(S.idle);S.idle=setTimeout(()=>{if(S.qs&&S.qs[S.i]===q&&S.screen==='play'&&!S.lock&&!S.tries&&!S.exam)cueAttn()},15000);
  const head=`<div class="playtop"><button class="btn mini" data-act="back">✕</button>${dotsHTML()}${S.exam?`<div class="pill" id="ext" style="min-height:56px;font-size:20px">⏱ ${fmtT()}</div>`:`<div class="pill" style="min-height:56px;font-size:22px">⭐ ${S.score}</div>`}</div>`;

@@ -71,3 +71,18 @@ test('the mission subject never gets a levels page of its own', () => {
   const app = loadApp(); app.run("renderLevels('mission')");
   assert.strictEqual(app.run('S.screen'), 'home');
 });
+
+test('long rounds (mission 10, quizzes 20-30) use a compact progress bar, short rounds keep dots', () => {
+  const app = loadApp(); seedRandom(app, 31);
+  app.run('startMission()');
+  let h = app.html();
+  assert.match(h, /class="dots compact"/);
+  assert.ok((h.match(/<i class="(done|cur)?"/g) || []).length <= 1, 'no per-question dots');
+  assert.match(h, /1 \/ 10/);
+  app.run('startQuiz("science")');
+  h = app.html();
+  assert.match(h, /class="dots compact"/); assert.match(h, /1 \/ 30/);
+  app.run("startRound('math',1)");
+  h = app.html();
+  assert.ok(!/dots compact/.test(h)); assert.strictEqual((h.match(/<i class="(done|cur)?"><\/i>/g) || []).length, 6);
+});

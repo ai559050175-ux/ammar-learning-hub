@@ -275,3 +275,7 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .mission.done{background:#1c8a5a;box-shadow:0 5px 0 #14663f}
 .mnote{font-weight:bold;color:var(--orange-d);margin:6px 0}
 #missionSlot{width:min(420px,100%)}
+.dots{min-width:0}
+.dots.compact{gap:10px;align-items:center;font-weight:bold;font-size:18px;color:var(--soft)}
+.dots.compact .pbar{flex:1;height:14px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08);overflow:hidden;min-width:40px}
+.dots.compact .pbar i{display:block;height:100%;border-radius:9px;box-shadow:none;background:var(--ok);transform:none}
