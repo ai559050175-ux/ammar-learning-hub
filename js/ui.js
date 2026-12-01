@@ -136,7 +136,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const st=Object.values(state.stats||{}),ar=state.lang==='ar',lbl=o=>ar?o.ar:o.en;
  const tot=st.reduce((a,o)=>a+o.n,0),wr=st.reduce((a,o)=>a+o.w,0),acc=tot?Math.round((tot-wr)/tot*100):0;
  const head=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>📊 ${L('تقرير للأهل','Parent report')}</h2><button class="btn mini rp-print" data-act="rprint">🖨️ ${L('طباعة','Print')}</button></div>`;
- if(!tot){app().innerHTML=head+focusCard()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
+ if(!tot){app().innerHTML=head+focusCard()+reportCardsHTML()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
  const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
  const grp=Object.keys(SUBGRP).reduce((m,k)=>(m[SUBGRP[k]]=1,m),{}),groups=Object.keys(grp);
  const bySub=groups.map(g=>{const a=st.filter(o=>SUBGRP[o.s]===g),n=a.reduce((x,o)=>x+o.n,0),w=a.reduce((x,o)=>x+o.w,0);return{g,n,w,acc:n?Math.round((n-w)/n*100):null}}).filter(x=>x.n);
@@ -146,7 +146,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const bar=(pct,cls)=>`<span class="rbar ${cls||''}"><i style="width:${pct}%"></i></span>`;
  const row=t=>{const pct=Math.round(t.rate*100);return `<div class="rrow"><div class="rt"><b>${lbl(t)}</b><span class="rchip">${sub(t.g)}</span></div><div class="rm">${bar(pct,pct>=50?'hi':'mid')}<span>${L(`أخطأ في ${t.w} من ${t.n} (${pct}٪)`,`missed ${t.w} of ${t.n} (${pct}%)`)}</span></div></div>`};
  app().innerHTML=head+`<div class="rsum"><div><b class="ltr">${tot}</b><span>${L('سؤالًا أجاب عنه','questions answered')}</span></div><div><b class="ltr">${acc}%</b><span>${L('صحيحة من أول محاولة','right on the first try')}</span></div><div><b class="ltr">${weak.length}</b><span>${L('موضوعات تحتاج مذاكرة','topics to practise')}</span></div></div>
- ${focusCard()}
+ ${focusCard()}${reportCardsHTML()}
  <h3 class="sech">🎯 ${L('ذاكر معه هذه الموضوعات','Practise these topics together')}</h3>
  <div class="rcard">${weak.length?weak.slice(0,10).map(row).join(''):`<p class="rok">🎉 ${L('لا توجد موضوعات ضعيفة حاليًا. أحسن عمّار!','No weak topics right now. Well done, Ammar!')}</p>`}</div>
  ${weak.length?`<p class="note" style="text-align:start">${L('الموضوعات التي أخطأ فيها في ٣٠٪ أو أكثر من الأسئلة (بعد ٣ أسئلة على الأقل). الأحمر معناه ٥٠٪ فأكثر. جرّب شرح الفكرة بالأشياء الحقيقية ثم العب الجولة معه.','Topics missed in 30% or more of the questions (after at least 3 questions). Red means 50% or more. Try explaining the idea with real objects, then play the round together.')}</p>`:''}

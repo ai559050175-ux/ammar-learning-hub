@@ -68,3 +68,11 @@ function renderQuizResult(again){const qz=QUIZZES.find(x=>x.id===S.quiz),id=qz.i
  app().innerHTML=`<div class="result"><div style="font-size:70px">${score>=qz.school?'🏆':'📝'}</div><h2>${L('نتيجة الاختبار التجريبي','Mock quiz result')} — ${tx(qz)}</h2><div style="font-size:54px;font-weight:bold" class="ltr">${score} / ${qz.max}</div>
  <p>${L('درجة المدرسة','School mark')}: <b class="ltr">${qz.school} / ${qz.max}</b> · ${L('أفضل درجة','Best')}: <b class="ltr">${b} / ${qz.max}</b> · ⏱ <span class="ltr">${fmtT()}</span></p><p>${msg}</p>
  ${revHTML()}<div class="acts"><button class="btn pri" data-act="quizagain">🔄 ${L('اختبار جديد','New quiz')}</button><button class="btn" data-act="quizmenu">📝 ${L('الاختبارات','Quizzes')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
+
+/* ---------- parent report cards ---------- */
+function reportCardsHTML(){const today=dayNumber(),st=missionStatus(today),vis=visibleIds(),ar=state.lang==='ar',
+ shown=srsDue(today).filter(e=>vis.includes(e.subj)).slice(0,5);
+ const mission=`<h3 class="sech">📅 ${L('مهمة اليوم','Today’s mission')}</h3><div class="rcard"><div class="rrow"><div class="rt"><b>${st.doneToday?L('✅ تمّت اليوم','✅ Done today'):L('لم تتم بعد اليوم','Not done yet today')}</b><span class="rchip ltr">🔥 ${st.streak}</span></div></div>${shown.length?shown.map(e=>`<div class="rrow"><div class="rt"><b>${ar?e.ar:e.en}</b><span class="rchip">${L('الصندوق','Box')} <span class="ltr">${e.box}/5</span></span></div></div>`).join(''):`<p class="rok">🎉 ${L('لا توجد موضوعات مستحقة للمراجعة الآن','No topics are due for review right now')}</p>`}</div>`;
+ const quizzes=`<h3 class="sech">📝 ${L('الاختبارات التجريبية','Mock quizzes')}</h3><div class="rcard">${QUIZZES.map(q=>{const b=state.quiz&&state.quiz[q.id];
+  return `<div class="rrow"><div class="rt"><b>${tx(q)}</b><span class="rchip ltr">${L('المدرسة','School')} ${q.school}/${q.max}</span></div><div class="rm"><span>${b?`${L('أفضل','Best')}: <span class="ltr">${b.best}/${b.max}</span> · ${L('آخر','Last')}: <span class="ltr">${b.last}/${b.max}</span>`:L('لم تُجرَّب بعد','Not tried yet')}</span></div></div>`}).join('')}</div>`;
+ return mission+quizzes}
