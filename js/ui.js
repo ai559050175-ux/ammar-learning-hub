@@ -119,6 +119,8 @@ function parentMenu(msg){closeModal();const m=document.createElement('div');m.cl
  m.innerHTML=`<div class="mbox pm"><h3>👨‍👩‍👦 ${L('ركن الأهل','Parent corner')}</h3>
  <button class="btn pri" data-act="report" style="width:100%;margin-top:8px">📊 ${L('تقرير للأهل: ماذا يحتاج أن نذاكر؟','Parent report: what to practise?')}</button>
  <button class="btn" data-act="voice" style="width:100%;margin-top:8px">🗣️ ${L('اختيار صوت النطق','Choose the speaking voice')}</button>
+ <button class="btn" data-act="photo" style="width:100%;margin-top:8px">📷 ${L('صورة عمّار','Ammar’s photo')}</button>
+ <p class="pnote">${L('تبقى صورة عمّار على هذا الجهاز فقط ولا تدخل في رمز النسخة الاحتياطية.','Ammar’s photo stays on this device only and is not part of the backup code.')}</p>
  <div class="pms"><b>⭐ ${L('هدية نجوم لعمّار','Gift stars to Ammar')}</b><p>${L('المجموع الآن','Total now')}: <b class="ltr">⭐ ${totalStars()}</b> · ${L('منها هدايا','gifts')}: <b class="ltr">${state.bonus||0}</b></p>
  <div class="acts">${[1,3,5,10].map(n=>`<button class="btn sec" data-act="pstars" data-n="${n}">+${n} ⭐</button>`).join('')}<button class="btn" data-act="pstars" data-n="-5">−5</button></div></div>
  <div class="pms"><b>💾 ${L('نسخة احتياطية','Backup')}</b><p>${L('احفظ هذا الرمز في مكان آمن. إذا ضاع التقدّم الصقه هنا لاسترجاعه.','Keep this code somewhere safe. If progress is lost, paste it here to restore.')}</p>
@@ -204,6 +206,10 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'rprint':window.print();break;
   case 'rclear':if(confirm(L('مسح بيانات التقرير؟ (النجوم لن تتأثر)','Clear the report data? (Stars are not affected)'))){state.stats={};save();renderReport()}break;
   case 'voice':voiceModal();break;
+  case 'photo':SFX.tap();pickPhotoFile();break;
+  case 'photosave':{if(!PH)break;if(applyPhotoDataUrl(photoCropToDataUrl(PH.img,PH.zoom,PH.cx,PH.cy))){SFX.ok();closePhotoEditor();rerender()}break}
+  case 'photoclear':SFX.tap();removeProfilePhoto();closePhotoEditor();rerender();break;
+  case 'photocancel':closePhotoEditor();break;
   case 'vtest':{const v=VL[t.dataset.p][+t.dataset.i];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.dataset.p==='en'?'Wood, metal, plastic, glass':'بَ، بِ، بُ');u.voice=v;u.lang=v.lang;u.rate=t.dataset.p==='en'?.85:.8;speechSynthesis.speak(u);break}
   case 'vpick':{const v=VL[t.dataset.p][+t.dataset.i];state.voices=state.voices||{};state.voices[t.dataset.p]=v.name;save();SFX.tap();voiceModal();break}
   case 'mclose':closeModal();break;

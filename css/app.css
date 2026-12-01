@@ -268,3 +268,5 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .homecard+.hp-shelf{margin:14px 0 18px}
 @media(max-width:480px){.top [data-act="voice"],.top .pill.bdg{display:none}}
 .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.phc{width:280px;height:280px;max-width:100%;border-radius:50%;touch-action:none;background:#e9eef8;display:block;margin:10px auto;border:6px solid var(--orange);cursor:grab}
+.pnote{margin:6px 4px 0;font-size:15px;color:var(--soft);text-align:start}
