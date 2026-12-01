@@ -6,7 +6,7 @@ const FOCUSG=[
  {id:'mfocus',icon:'🧮',c:'#4d9bff',c2:'#2f6fe0',name:{ar:'فردي/زوجي وأطول/أقصر',en:'Odd/Even & Length'},game:{ar:'تحدّي الزوجي والفردي والطول',en:'Odd/Even & Length Challenge'}}
 ];
 ALLS.push(...FOCUSG,MISSION);
-const GROUPS={science:['science','body','mats','mspell','mfun','props'],phonics:['phonics'],humanities:['humanities'],pshe:['pshe'],english:['english','punct'],math:['math','mfocus']};
+const GROUPS={science:['science','body','mats','mspell','mfun','props'],phonics:['phonics'],humanities:['humanities'],pshe:['pshe'],computing:['computing'],english:['english','punct'],math:['math','mfocus']};
 function togsFor(id){
  if(GROUPS.science.includes(id))return [['science','🔬',L('مختبر العلوم','Science Lab')],['body','🧒',L('جسم الإنسان','Human Body')],['mats','🧱',L('مراجعة المواد','Materials')],['props','🧪',L('الخصائص','Properties')],['mspell','✍️',L('تهجئة','Spelling')],['mfun','🎲',L('ألعاب','Games')]];
  if(GROUPS.english.includes(id))return [['english','🔤',L('الفونيكس والكلمات','Phonics & Words')],['punct','✍️',L('الجمل وعلامات الترقيم','Sentences & Punctuation')]];

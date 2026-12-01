@@ -11,7 +11,7 @@ function srsRecord(subj,lvl,q,firstTry,today){const t=topicOf(subj,q);state.srs=
 function srsDue(today){return Object.values(state.srs||{}).filter(e=>e.due<=today).sort((a,b)=>a.due-b.due||a.box-b.box||b.miss-a.miss)}
 
 /* ---------- daily mission builder ---------- */
-const MISSION_DEFAULTS=[['props',1],['humanities',1],['punct',1],['mfocus',1],['phonics',1],['science',1],['english',1],['math',1],['props',2],['humanities',2],['punct',2],['mfocus',2],['phonics',2],['science',2],['english',2],['math',2]];
+const MISSION_DEFAULTS=[['props',1],['humanities',1],['punct',1],['mfocus',1],['phonics',1],['science',1],['english',1],['math',1],['computing',1],['props',2],['humanities',2],['punct',2],['mfocus',2],['phonics',2],['science',2],['english',2],['math',2],['computing',2]];
 const visibleIds=()=>ENABLED_SUBJECTS.flatMap(id=>GROUPS[id]||[id]);
 const hasGen=(s,l)=>!!(GEN[s]&&typeof GEN[s][l]==='function');
 function missionCandidates(today){const vis=new Set(visibleIds());

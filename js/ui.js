@@ -16,7 +16,7 @@ function stopSpeech(){try{AU.pause()}catch(e){}try{if(canSpeak())speechSynthesis
 function renderHome(){S={screen:'home'};stopSpeech();setTheme();renderTop();
  const tile=s=>{const gr=(typeof GROUPS!=='undefined'&&GROUPS[s.id])||[s.id],sc=gr.reduce((n,x)=>n+subjStars(x),0),mx=gr.length*12;
   return `<button class="card" data-act="subj" data-id="${s.id}" style="--c:${s.c};--c2:${s.c2}"><div class="big">${s.icon}</div><h3>${tx(s.name)}</h3><div class="g">${tx(s.game)}</div><div class="pr"><span>⭐</span><span class="ltr">${sc} / ${mx}</span><span class="bar"><i style="width:${Math.round(sc/mx*100)}%"></i></span></div></button>`};
- app().innerHTML=homeCard()+`<div class="grid g4">${visibleSubjects().map(tile).join('')}<button class="card wide" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
+ app().innerHTML=homeCard()+`<div class="grid g4">${visibleSubjects().map(tile).join('')}<button class="card${visibleSubjects().length%2?'':' wide'}" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
  <button class="btn" data-act="quizmenu" style="width:100%;margin-top:14px">📝 ${L('اختبارات تجريبية مثل المدرسة','Mock quizzes like school')}</button>
  <div class="note">${L('يُحفظ تقدّم عمّار تلقائيًّا على هذا الجهاز','Ammar’s progress is saved automatically on this device')}</div>`}
 
@@ -103,7 +103,7 @@ const TOPIC={
  mats:{m1:'خامة الشيء|Material of an object',mo:'شيء أم خامة|Object or material',mt:'خصائص الخامات|Properties of materials',ms:'ماصّ أم مانع للماء|Absorbent or waterproof',mm:'توصيل الشيء بخاصيته|Matching object and property',mp:'وصف الشيء|Describing words'},
  mspell:{sp:'تهجئة كلمات المواد|Spelling material words'},
  mfun:{tf:'صح أم خطأ|True or false',rm:'ألغاز: أنا مين؟|Riddles',lp:'اسمع واختر الصورة|Listen and pick',od:'الغريب بين المواد|Odd one out'}};
-const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',humanities:'humanities',phonics:'phonics',pshe:'pshe',arabic:'arabic',quran:'quran'};
+const SUBGRP={math:'math',english:'english',science:'science',body:'science',mats:'science',mspell:'science',mfun:'science',humanities:'humanities',phonics:'phonics',pshe:'pshe',computing:'computing',arabic:'arabic',quran:'quran'};
 const cleanT=h=>String(typeof h==='function'?h():h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 function recStat(){try{const q=S.qs[S.i];if(!q||S.exam||S.screen!=='play')return;const subj=q.msubj||S.subj,lvl=q.mlvl||S.lvl,t=topicOf(subj,q);
  state.stats=state.stats||{};const id=subj+'|'+lvl+'|'+t.en,o=state.stats[id]=state.stats[id]||{s:subj,l:lvl,ar:t.ar,en:t.en,n:0,w:0};o.n++;if(S.tries>0)o.w++;
@@ -137,7 +137,7 @@ function renderReport(){S={screen:'report'};stopSpeech();setTheme({c:'#5b6cff',c
  const tot=st.reduce((a,o)=>a+o.n,0),wr=st.reduce((a,o)=>a+o.w,0),acc=tot?Math.round((tot-wr)/tot*100):0;
  const head=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>📊 ${L('تقرير للأهل','Parent report')}</h2><button class="btn mini rp-print" data-act="rprint">🖨️ ${L('طباعة','Print')}</button></div>`;
  if(!tot){app().innerHTML=head+focusCard()+reportCardsHTML()+`<div class="result"><div style="font-size:70px">📭</div><h2>${L('لا توجد بيانات بعد','No data yet')}</h2><p>${L('سيظهر التقرير بعد أن يلعب عمّار بعض الجولات. الإجابات تُحسب من بداية هذا التحديث.','The report appears after Ammar plays a few rounds. Answers are counted from this update on.')}</p></div>`;return}
- const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),humanities:L('الدراسات','Humanities'),phonics:L('الفونيكس والقراءة','Phonics & Reading'),pshe:L('PSHE','PSHE'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
+ const sub=g=>({math:L('الرياضيات','Math'),english:L('الإنجليزية','English'),science:L('العلوم','Science'),humanities:L('الدراسات','Humanities'),phonics:L('الفونيكس والقراءة','Phonics & Reading'),pshe:L('PSHE','PSHE'),computing:L('الحاسوب','Computing'),arabic:L('العربية','Arabic'),quran:L('القرآن','Quran')})[g];
  const grp=Object.keys(SUBGRP).reduce((m,k)=>(m[SUBGRP[k]]=1,m),{}),groups=Object.keys(grp);
  const bySub=groups.map(g=>{const a=st.filter(o=>SUBGRP[o.s]===g),n=a.reduce((x,o)=>x+o.n,0),w=a.reduce((x,o)=>x+o.w,0);return{g,n,w,acc:n?Math.round((n-w)/n*100):null}}).filter(x=>x.n);
  // merge the same topic across levels

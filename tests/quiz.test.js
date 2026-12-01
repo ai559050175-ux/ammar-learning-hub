@@ -4,7 +4,7 @@ const { seedRandom } = require('./helpers/seed');
 const J = (app, code) => JSON.parse(app.run(`JSON.stringify(${code})`));
 const resolve = h => (typeof h === 'function' ? h() : h);
 const SIZES = { math: 20, english: 20, science: 30, humanities: 20 }, SCHOOL = { math: 17, english: 17, science: 19, humanities: 14 };
-const visible = new Set(['math', 'mfocus', 'english', 'punct', 'science', 'body', 'mats', 'mspell', 'mfun', 'props', 'humanities', 'phonics', 'pshe']);
+const visible = new Set(['math', 'mfocus', 'english', 'punct', 'science', 'body', 'mats', 'mspell', 'mfun', 'props', 'humanities', 'phonics', 'pshe', 'computing']);
 const text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]*>/g, ' ');
 function playQuiz(app, id, correct) {
   app.run(`startQuiz('${id}')`);

@@ -12,7 +12,7 @@ function valid(q) {
   const html = q.choices.map(c => resolve(c.h));
   return new Set(html).size === html.length && q.choices.filter(c => c.ok).length === (q.kind === 'multi' ? 2 : 1);
 }
-const visible = new Set(['math', 'mfocus', 'english', 'punct', 'science', 'body', 'mats', 'mspell', 'mfun', 'props', 'humanities', 'phonics', 'pshe']);
+const visible = new Set(['math', 'mfocus', 'english', 'punct', 'science', 'body', 'mats', 'mspell', 'mfun', 'props', 'humanities', 'phonics', 'pshe', 'computing']);
 
 test('fresh child: 10 valid questions from visible groups, distinct keys, differs day by day', () => {
   const firsts = new Set();

@@ -28,12 +28,13 @@ test('mission defaults rotate across the curriculum subjects', () => {
   assert.ok(firsts.size >= 8, 'first topic should change every day, got ' + firsts.size);
 });
 
-test('home shows six subject tiles in a 2-column grid plus a full-width break tile', () => {
+test('home shows seven subject tiles in a 2-column grid, the break tile fills the last pair', () => {
   const app = loadApp(); app.run('renderHome()');
   const h = app.html();
-  assert.strictEqual((h.match(/<button class="card" data-act="subj"/g) || []).length, 6);
-  assert.strictEqual((h.match(/<button class="card wide" data-act="funhub"/g) || []).length, 1);
-  for (const id of ['math', 'phonics', 'english', 'science', 'humanities', 'pshe']) assert.ok(h.includes(`data-id="${id}"`), id);
+  assert.strictEqual((h.match(/<button class="card" data-act="subj"/g) || []).length, 7);
+  assert.strictEqual((h.match(/<button class="card" data-act="funhub"/g) || []).length, 1);
+  assert.ok(!h.includes('card wide'));
+  for (const id of ['math', 'phonics', 'english', 'science', 'humanities', 'pshe', 'computing']) assert.ok(h.includes(`data-id="${id}"`), id);
 });
 
 test('report names every visible subject', () => {
