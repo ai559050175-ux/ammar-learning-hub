@@ -31,7 +31,7 @@ function flipMem(i){if(!MEM||MEM.lock)return;const c=MEM.cards[i];if(c.open||c.d
  else{MEM.lock=true;setTimeout(()=>{c.open=d.open=false;[i,j].forEach(k=>{const e=document.querySelector(`.mc[data-i="${k}"]`);e&&e.classList.remove('flip')});if(MEM)MEM.lock=false},950)}}
 
 /* ----- colouring ----- */
-const PICS=[
+const PICS_OLD=[
  {n:{ar:'البيت',en:'House'},svg:'<rect class="r" x="0" y="0" width="400" height="300"/><circle class="r" cx="330" cy="60" r="34"/><rect class="r" x="0" y="230" width="400" height="70"/><rect class="r" x="225" y="75" width="26" height="50"/><rect class="r" x="110" y="130" width="160" height="110"/><polygon class="r" points="95,135 190,60 285,135"/><rect class="r" x="170" y="175" width="40" height="65"/><rect class="r" x="125" y="150" width="35" height="30"/><rect class="r" x="225" y="150" width="35" height="30"/><rect class="r" x="320" y="170" width="16" height="70"/><circle class="r" cx="328" cy="150" r="42"/>'},
  {n:{ar:'السمكة',en:'Fish'},svg:'<rect class="r" x="0" y="0" width="400" height="300"/><rect class="r" x="0" y="250" width="400" height="50"/><ellipse class="r" cx="60" cy="230" rx="12" ry="45"/><ellipse class="r" cx="90" cy="240" rx="10" ry="35"/><polygon class="r" points="270,150 345,100 345,200"/><polygon class="r" points="160,100 205,100 185,58"/><ellipse class="r" cx="190" cy="150" rx="90" ry="60"/><circle class="r" cx="145" cy="135" r="12"/><circle class="r" cx="90" cy="110" r="12"/><circle class="r" cx="70" cy="70" r="9"/><circle class="r" cx="110" cy="45" r="7"/>'},
  {n:{ar:'الوردة',en:'Flower'},svg:'<rect class="r" x="0" y="0" width="400" height="300"/><circle class="r" cx="60" cy="60" r="30"/><rect class="r" x="0" y="230" width="400" height="70"/><rect class="r" x="192" y="140" width="16" height="100"/><ellipse class="r" cx="160" cy="200" rx="30" ry="12"/><ellipse class="r" cx="240" cy="190" rx="30" ry="12"/>'+[0,60,120,180,240,300].map(a=>`<ellipse class="r" cx="200" cy="72" rx="20" ry="34" transform="rotate(${a} 200 110)"/>`).join('')+'<circle class="r" cx="200" cy="110" r="24"/>'},
@@ -57,7 +57,7 @@ function colorizeInner(svg){
 
  return t}
 const colorize=svg=>'<rect class="r" x="0" y="0" width="200" height="200"/><rect class="r" x="0" y="178" width="200" height="22"/>'+colorizeInner(svg);
-HEROES.forEach((h,i)=>PICS.push({n:{ar:h.ar,en:h.en},vb:'0 0 200 200',hero:i,need:h.need,svg:colorize(h.svg)}));
+HEROES.forEach((h,i)=>PICS_OLD.push({n:{ar:h.ar,en:h.en},vb:'0 0 200 200',hero:i,need:h.need,svg:colorize(h.svg)}));
 /* ===== colouring scenes — original drawings built from the hero art + simple backgrounds ===== */
 const CHILD=SV(`<path d="${TORSO}" fill="url(#tealG)" ${O}/><path d="M72 134 L66 198 M128 134 L134 198" fill="none" stroke="#c91f3a" stroke-width="10" stroke-linecap="round"/>${neck(112)}${face(92)}<path d="M64 88 Q60 38 100 38 Q140 38 136 88 Q126 62 100 62 Q76 62 64 88Z" fill="#4a3020" ${O}/>`,HX);
 const LADY=HEROES[1].svg.replace('<ellipse cx="65"','<ellipse cx="100" cy="96" rx="47" ry="50" fill="#5a3a22" '+O+'/><circle cx="150" cy="116" r="17" fill="#5a3a22" '+O+'/><ellipse cx="65"');
@@ -93,17 +93,17 @@ const SCENES=[
  ['ضابطة الشرطة ودرعها','The officer and her shield',83,SKY+cloud(80,44,1)+cloud(310,60,.8)+rc(0,236,400,64)+put(LADY,20,102,1)+rc(210,70,110,176,16)+rc(226,86,78,48,8)+tx2(265,196,'POLICE',20)+ln('M240 100 L264 124 M256 96 L284 126',3)],
  ['درع وسترة الشرطة','The police vest',96,SKY+`<path class="r" d="M120 70 L170 60 Q200 80 230 60 L280 70 L318 108 L292 128 L292 270 L108 270 L108 128 L82 108Z"/>`+rc(130,112,140,40,4)+tx2(200,140,'POLICE',26)+rc(126,168,44,36,8)+rc(178,168,44,36,8)+rc(230,168,44,36,8)+rc(108,226,184,16)+rc(176,222,48,24,4)]
 ];
-SCENES.forEach(([ar,en,need,svg])=>PICS.push({n:{ar,en},scene:true,need,svg}));
+SCENES.forEach(([ar,en,need,svg])=>PICS_OLD.push({n:{ar,en},scene:true,need,svg}));
 
-PICS.forEach(p=>{if(p.need===undefined)p.need=0});
+PICS_OLD.forEach(p=>{if(p.need===undefined)p.need=0});
 COL.all={};
-const picOpen=i=>totalStars()>=PICS[i].need;
+const picOpen=i=>totalStars()>=PICS_OLD[i].need;
 function renderColMenu(){S={screen:'colmenu'};setTheme({c:'#ff7ab8',c2:'#d9438a'});renderTop();const t=totalStars();
  const head=`<div class="lvhead"><button class="btn mini" data-act="funhub">${L('→ رجوع','← Back')}</button><h2>🎨 ${L('ورشة التلوين','Colouring Studio')}</h2></div>`;
  app().innerHTML=head+`<p class="note" style="margin-top:0">${L('الصور الحرّة مفتوحة دائمًا. وصور الأبطال تُفتح بالنجوم ⭐','Free pictures are always open. Hero pictures open with stars ⭐')} ⭐ <span class="ltr">${t}</span></p>
- ${[[L('🎨 صور حرّة','🎨 Free pictures'),x=>x.hero===undefined&&!x.scene,'c4'],[L('🦸 صور الأبطال — تُفتح بالنجوم','🦸 Hero pictures — open with stars'),x=>x.hero!==undefined,''],[L('🏙️ مشاهد الأبطال — تُفتح بالنجوم','🏙️ Hero scenes — open with stars'),x=>!!x.scene,'sc']].map(([ttl,f,cl])=>`<h3 class="sech">${ttl}</h3><div class="hgrid ${cl}">${PICS.map((p,i)=>f(p)?`<button class="hc ${t>=p.need?'':'lock'}" ${t>=p.need?`data-act="cpic" data-i="${i}"`:'disabled'}><div class="hp"><svg viewBox="${p.vb||'0 0 400 300'}" style="pointer-events:none">${p.svg}</svg></div><div class="nm">${t>=p.need?tx(p.n):'???'}</div><div class="sb">${t>=p.need?(p.hero!==undefined?'🦸':p.scene?'🏙️':'🎨'):'🔒 ⭐ <span class="ltr">'+p.need+'</span>'}</div></button>`:'').join('')}</div>`).join('')}`}
+ ${[[L('🎨 صور حرّة','🎨 Free pictures'),x=>x.hero===undefined&&!x.scene,'c4'],[L('🦸 صور الأبطال — تُفتح بالنجوم','🦸 Hero pictures — open with stars'),x=>x.hero!==undefined,''],[L('🏙️ مشاهد الأبطال — تُفتح بالنجوم','🏙️ Hero scenes — open with stars'),x=>!!x.scene,'sc']].map(([ttl,f,cl])=>`<h3 class="sech">${ttl}</h3><div class="hgrid ${cl}">${PICS_OLD.map((p,i)=>f(p)?`<button class="hc ${t>=p.need?'':'lock'}" ${t>=p.need?`data-act="cpic" data-i="${i}"`:'disabled'}><div class="hp"><svg viewBox="${p.vb||'0 0 400 300'}" style="pointer-events:none">${p.svg}</svg></div><div class="nm">${t>=p.need?tx(p.n):'???'}</div><div class="sb">${t>=p.need?(p.hero!==undefined?'🦸':p.scene?'🏙️':'🎨'):'🔒 ⭐ <span class="ltr">'+p.need+'</span>'}</div></button>`:'').join('')}</div>`).join('')}`}
 function renderColor(){if(!picOpen(COL.pic)){renderColMenu();return}S={screen:'color'};setTheme({c:'#ff7ab8',c2:'#d9438a'});renderTop();
- const pic=PICS[COL.pic];COL.fills=COL.all[COL.pic]=COL.all[COL.pic]||{};COL.hist=COL.hist||{};COL.cel=COL.cel||{};let k=0;
+ const pic=PICS_OLD[COL.pic];COL.fills=COL.all[COL.pic]=COL.all[COL.pic]||{};COL.hist=COL.hist||{};COL.cel=COL.cel||{};let k=0;
  const svg=pic.svg.replace(/<(\w+) class="r"/g,(m,t)=>{const i=k++;return `<${t} class="r" data-k="${i}"${COL.fills[i]?` style="fill:${COL.fills[i]}"`:''}`}),total=k;
  app().innerHTML=`<div class="lvhead"><button class="btn mini" data-act="colmenu">${L('→ الصور','← Pictures')}</button><h2>🎨 ${tx(pic.n)}</h2></div>
  <div class="cstudio"><div class="cpaper"><svg id="csvg" class="${pic.scene?'scene':''}" viewBox="${pic.vb||'0 0 400 300'}" style="${pic.vb?'max-width:520px;margin:0 auto':''}">${svg}</svg></div>
