@@ -61,5 +61,5 @@ test('top bar can hide the badge pill on phones and the voice picker lives in th
 test('home subject grid is a fixed 2x2 / 4-up grid (no orphan tile)', () => {
   const h = home({}).html;
   assert.match(h, /<div class="grid g4">/);
-  const app = loadApp(); assert.strictEqual((h.match(/<button class="card"/g) || []).length, app.run('visibleSubjects().length') + 1);
+  const app = loadApp(); assert.strictEqual((h.match(/<button class="card( wide)?"/g) || []).length, app.run('visibleSubjects().length') + 1);
 });

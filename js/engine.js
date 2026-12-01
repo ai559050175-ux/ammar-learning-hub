@@ -82,8 +82,8 @@ const VL={};
 /* ---------- subjects ---------- */
 const SUBJ=[
  {id:'math',icon:'🚀',c:'#4d9bff',c2:'#2f6fe0',name:{ar:'الرياضيات',en:'Math'},game:{ar:'صاروخ الأرقام',en:'Number Rocket'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1 syllabus'}},
- {id:'english',icon:'🔤',c:'#a66cff',c2:'#7b3fe4',name:{ar:'اللغة الإنجليزية',en:'English'},game:{ar:'مغامرة الأصوات والكلمات',en:'Phonics & Words Quest'},sub:{ar:'الفونيكس والكلمات الصعبة',en:'Phonics & Tricky Words'}},
- {id:'science',icon:'🔬',c:'#2ec27e',c2:'#14935a',name:{ar:'العلوم',en:'Science'},game:{ar:'مختبر العلوم',en:'Science Lab'},sub:{ar:'الصف الأول (بريطانيا Year 1)',en:'UK Year 1'}},
+ {id:'english',icon:'🔤',c:'#a66cff',c2:'#7b3fe4',name:{ar:'اللغة الإنجليزية',en:'English'},game:{ar:'ورشة القصص والكتابة',en:'Story & Writing Workshop'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},
+ {id:'science',icon:'🔬',c:'#2ec27e',c2:'#14935a',name:{ar:'العلوم',en:'Science'},game:{ar:'مختبر العلوم',en:'Science Lab'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},
  {id:'phonics',icon:'🔡',c:'#ff6b9d',c2:'#d93f78',name:{ar:'الفونيكس والقراءة',en:'Phonics & Reading'},game:{ar:'محقّقو الأصوات',en:'Sound Detectives'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},
  {id:'humanities',icon:'🌍',c:'#3aa9ff',c2:'#1f6fd0',name:{ar:'الدراسات الاجتماعية',en:'Humanities'},game:{ar:'رحلة الاستكشاف',en:'Explorer Trail'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},
  {id:'pshe',icon:'💛',c:'#ffb703',c2:'#c98700',name:{ar:'التربية الشخصية والاجتماعية',en:'PSHE'},game:{ar:'أبطال القِيَم',en:'Values Heroes'},sub:{ar:'منهج الترم الأول · Year 1',en:'Year 1 · Term 1'}},

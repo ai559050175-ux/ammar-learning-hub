@@ -11,13 +11,13 @@ function srsRecord(subj,lvl,q,firstTry,today){const t=topicOf(subj,q);state.srs=
 function srsDue(today){return Object.values(state.srs||{}).filter(e=>e.due<=today).sort((a,b)=>a.due-b.due||a.box-b.box||b.miss-a.miss)}
 
 /* ---------- daily mission builder ---------- */
-const MISSION_DEFAULTS=[['props',1],['humanities',1],['punct',1],['mfocus',1],['props',2],['humanities',2],['punct',2],['mfocus',2]];
+const MISSION_DEFAULTS=[['props',1],['humanities',1],['punct',1],['mfocus',1],['phonics',1],['science',1],['english',1],['math',1],['props',2],['humanities',2],['punct',2],['mfocus',2],['phonics',2],['science',2],['english',2],['math',2]];
 const visibleIds=()=>ENABLED_SUBJECTS.flatMap(id=>GROUPS[id]||[id]);
 const hasGen=(s,l)=>!!(GEN[s]&&typeof GEN[s][l]==='function');
 function missionCandidates(today){const vis=new Set(visibleIds());
  let c=srsDue(today).filter(e=>vis.has(e.subj)&&hasGen(e.subj,e.lvl)).slice(0,5).map(e=>({subj:e.subj,lvl:e.lvl,id:e.subj+'|'+e.en}));
  if(!c.length)c=Object.values(state.stats||{}).filter(o=>vis.has(o.s)&&hasGen(o.s,o.l)&&o.n>=3&&o.w/o.n>=.3).sort((a,b)=>b.w/b.n-a.w/a.n||b.n-a.n).slice(0,5).map(o=>({subj:o.s,lvl:o.l,id:o.s+'|'+o.en}));
- const off=((today%8)+8)%8;for(let i=0;i<8&&c.length<3;i++){const [s,l]=MISSION_DEFAULTS[(off+i)%8];c.push({subj:s,lvl:l,id:null})}
+ const N=MISSION_DEFAULTS.length,off=((today%N)+N)%N;for(let i=0;i<N&&c.length<3;i++){const [s,l]=MISSION_DEFAULTS[(off+i)%N];c.push({subj:s,lvl:l,id:null})}
  return c}
 function genForTopic(c,used){
  for(let g=0;g<200;g++){const q=GEN[c.subj][c.lvl]();if(used.has(q.key))continue;if(c.id===null||topicOf(c.subj,q).id===c.id)return q}
@@ -45,7 +45,7 @@ function startMission(){const qs=buildMission(dayNumber());setTheme(MISSION);S={
 /* ---------- school-format mock quizzes ---------- */
 const QUIZZES=[
  {id:'math',ar:'الرياضيات',en:'Math',max:20,school:17,pools:[['math',1],['math',2],['math',3],['math',4],['mfocus',1],['mfocus',2],['mfocus',3],['mfocus',4]]},
- {id:'english',ar:'الإنجليزي',en:'English',max:20,school:17,pools:[['english',1],['english',2],['english',3],['english',4],['punct',1],['punct',2],['punct',4]]},
+ {id:'english',ar:'الإنجليزي',en:'English',max:20,school:17,pools:[['english',1],['english',2],['english',3],['english',4],['phonics',1],['phonics',2],['phonics',3],['phonics',4],['punct',1],['punct',2],['punct',4]]},
  {id:'science',ar:'العلوم',en:'Science',max:30,school:19,pools:[['science',1],['science',2],['science',3],['science',4],['props',1],['props',2],['props',3],['props',4],['mats',1],['mats',2],['mats',3]]},
  {id:'humanities',ar:'الدراسات الاجتماعية',en:'Humanities',max:20,school:14,pools:[['humanities',1],['humanities',2],['humanities',3],['humanities',4]]}];
 function buildQuiz(id){const qz=QUIZZES.find(x=>x.id===id);if(!qz)return[];const used=new Set(),out=[];let shift=0;
