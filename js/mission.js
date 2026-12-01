@@ -41,3 +41,30 @@ function missionSlotHTML(){const st=missionStatus(dayNumber()),fire=st.streak>=2
   :`<button class="mission" data-act="mission"><b>🚨 ${L('ابدأ مهمة اليوم','Start today’s mission')}</b><small>${sub} ${fire}</small></button>`}
 function missionResultNote(){return `<p class="mnote">${S.awarded>0?L(`حصلت على ⭐ ${N(S.awarded)} من مهمة اليوم!`,`You earned ⭐ ${S.awarded} from today’s mission!`):L('مهمة اليوم تمّت من قبل — هذه الجولة للتدريب فقط','Today’s mission was already done — this round is just practice')}</p>`}
 function startMission(){const qs=buildMission(dayNumber());setTheme(MISSION);S={screen:'play',subj:'mission',lvl:4,qs,i:0,score:0,lock:false,mission:true};renderPlay()}
+
+/* ---------- school-format mock quizzes ---------- */
+const QUIZZES=[
+ {id:'math',ar:'الرياضيات',en:'Math',max:20,school:17,pools:[['math',1],['math',2],['math',3],['math',4],['mfocus',1],['mfocus',2],['mfocus',3],['mfocus',4]]},
+ {id:'english',ar:'الإنجليزي',en:'English',max:20,school:17,pools:[['english',1],['english',2],['english',3],['english',4],['punct',1],['punct',2],['punct',4]]},
+ {id:'science',ar:'العلوم',en:'Science',max:30,school:19,pools:[['science',1],['science',2],['science',3],['science',4],['props',1],['props',2],['props',3],['props',4],['mats',1],['mats',2],['mats',3]]},
+ {id:'humanities',ar:'الدراسات (الطقس والنبات)',en:'Humanities',max:20,school:14,pools:[['wthr',1],['wthr',2],['wthr',3],['wthr',4]]}];
+function buildQuiz(id){const qz=QUIZZES.find(x=>x.id===id);if(!qz)return[];const used=new Set(),out=[];let shift=0;
+ while(out.length<qz.max&&shift<qz.pools.length*qz.max){const [s,l]=qz.pools[(out.length+shift)%qz.pools.length];let got=null;
+  for(let t=0;t<40&&!got;t++){const q=GEN[s][l]();if(!q.kind&&q.choices&&!used.has(q.key))got=q}
+  if(got){used.add(got.key);got.part=id;got.max=1;got.qsubj=s;got.qlvl=l;out.push(got)}else shift++}
+ return out}
+function startQuiz(id){const qz=QUIZZES.find(x=>x.id===id);if(!qz)return;const qs=buildQuiz(id);setTheme(MISSION);
+ S={screen:'play',subj:qz.pools[0][0],lvl:5,exam:true,quiz:id,qs,i:0,score:0,lock:false,ex:{pts:{},max:{[id]:qs.length}},t0:Date.now(),wr:new Map()};renderPlay();
+ const iv=setInterval(()=>{if(!S.exam||S.quiz!==id||S.screen!=='play'){clearInterval(iv);return}const e=$('#ext');if(e)e.textContent='⏱ '+fmtT()},1000)}
+function renderQuizMenu(){S={screen:'quizmenu'};stopSpeech();setTheme(MISSION);renderTop();
+ app().innerHTML=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>📝 ${L('اختبارات تجريبية','Mock quizzes')}</h2></div>
+ <p class="note" style="text-align:start">${L('مثل اختبار المدرسة: سؤال واحد لكل درجة وبدون إعادة محاولة. قارن درجة عمّار بدرجة المدرسة.','Like the school quiz: one question per mark, no second tries. Compare Ammar’s mark with the school mark.')}</p>
+ <div class="lvgrid">${QUIZZES.map(q=>{const b=state.quiz&&state.quiz[q.id];return `<button class="lv" data-act="quiz" data-id="${q.id}"><div class="n">📝</div><div style="flex:1"><h3>${tx(q)} · <span class="ltr">${q.max}</span></h3><p>${L('درجة المدرسة','School mark')}: <span class="ltr">${q.school} / ${q.max}</span></p><p>${b?`${L('أفضل درجة','Best')}: <span class="ltr">${b.best} / ${b.max}</span>`:L('لم تُجرَّب بعد','Not tried yet')}</p></div></button>`}).join('')}</div>`}
+function renderQuizResult(again){const qz=QUIZZES.find(x=>x.id===S.quiz),id=qz.id,score=Math.min(qz.max,S.ex.pts[id]||0);
+ if(!again){S.tFin=Math.floor((Date.now()-S.t0)/1000);state.quiz=state.quiz&&typeof state.quiz==='object'?state.quiz:{};const old=state.quiz[id];
+  state.quiz[id]={max:qz.max,best:Math.max(old?old.best:0,score),last:score,at:dayNumber()};save();SFX.win();if(score>=qz.school)confetti()}
+ S.screen='result';renderTop();stopSpeech();const b=state.quiz[id].best,
+ msg=score>=qz.school?L('أحسنت! وصلت إلى درجة المدرسة أو تخطّيتها 🎉','Well done! You reached or beat the school mark 🎉'):L('قريب! راجع الكلمات بالأسفل وحاول مرة أخرى 💪','Close! Review the words below and try again 💪');
+ app().innerHTML=`<div class="result"><div style="font-size:70px">${score>=qz.school?'🏆':'📝'}</div><h2>${L('نتيجة الاختبار التجريبي','Mock quiz result')} — ${tx(qz)}</h2><div style="font-size:54px;font-weight:bold" class="ltr">${score} / ${qz.max}</div>
+ <p>${L('درجة المدرسة','School mark')}: <b class="ltr">${qz.school} / ${qz.max}</b> · ${L('أفضل درجة','Best')}: <b class="ltr">${b} / ${qz.max}</b> · ⏱ <span class="ltr">${fmtT()}</span></p><p>${msg}</p>
+ ${revHTML()}<div class="acts"><button class="btn pri" data-act="quizagain">🔄 ${L('اختبار جديد','New quiz')}</button><button class="btn" data-act="quizmenu">📝 ${L('الاختبارات','Quizzes')}</button><button class="btn" data-act="home">🏠</button></div></div>`}
