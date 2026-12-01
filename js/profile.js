@@ -14,7 +14,7 @@ const RANK_AT=[0,12,36,72];
 function rankIdx(t){t=Number(t);if(!Number.isFinite(t)||t<0)return 0;let i=0;RANK_AT.forEach((n,k)=>{if(t>=n)i=k});return i}
 function rankProgress(t){t=Number(t);if(!Number.isFinite(t)||t<0)t=0;const idx=rankIdx(t),next=idx+1<RANK_AT.length?RANK_AT[idx+1]:null;
  return{idx,next,pct:next===null?100:Math.round((t-RANK_AT[idx])/(next-RANK_AT[idx])*100)}}
-const ENABLED_SUBJECTS=['math','phonics','english','science','humanities'];
+const ENABLED_SUBJECTS=['math','phonics','english','science','humanities','pshe'];
 const visibleSubjects=()=>ENABLED_SUBJECTS.map(id=>SUBJ.find(s=>s.id===id)).filter(Boolean);
 
 /* ---- photo editor (needs a browser; the maths above is what tests cover) ---- */

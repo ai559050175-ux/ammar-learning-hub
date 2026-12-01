@@ -76,6 +76,6 @@ test('rankProgress reports next rank and percent', () => {
 
 test('visibleSubjects hides Arabic and Quran but their stars still count', () => {
   const app = loadApp({ storage: { ...fixture, prog: { ...fixture.prog, arabic: { 1: { stars: 3, plays: 1 } }, quran: { 2: { stars: 2, plays: 1 } } } } });
-  assert.deepStrictEqual(J(app, 'visibleSubjects().map(s=>s.id)'), ['math', 'phonics', 'english', 'science', 'humanities']);
+  assert.deepStrictEqual(J(app, 'visibleSubjects().map(s=>s.id)'), ['math', 'phonics', 'english', 'science', 'humanities', 'pshe']);
   assert.strictEqual(app.run('totalStars()'), 15 + 3 + 2);
 });
