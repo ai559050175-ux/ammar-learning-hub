@@ -4,8 +4,8 @@ const app=()=>$('#app');
 function applyLang(){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr'}
 function setTheme(s){const r=document.documentElement.style;if(s){r.setProperty('--c',s.c);r.setProperty('--c2',s.c2)}else{r.setProperty('--c','#4d9bff');r.setProperty('--c2','#2f6fe0')}}
 function renderTop(){$('#top').innerHTML=`<button class="ico" data-act="home" aria-label="home">🏠</button>
- <div class="brand">🎓 <span>${L('منصة عمّار التعليمية','Ammar Learning Hub')}</span></div>
- <div class="pill" title="${L('النجوم','Stars')}">⭐ ${totalStars()}</div><div class="pill" title="${L('الأوسمة','Badges')}">🏅 ${totalBadges()}</div>
+ <div class="brand">🛡️ <span>${L('أبطال عمّار',"Ammar's Heroes")}</span></div>
+ <div class="pill" title="${L('النجوم','Stars')}">⭐ ${totalStars()}</div><div class="pill bdg" title="${L('الأوسمة','Badges')}">🏅 ${totalBadges()}</div>
  <button class="ico lang" data-act="lang">${state.lang==='ar'?'English':'العربية'}</button>
  <button class="ico" data-act="snd" aria-label="sound">${state.sound?'🔊':'🔇'}</button>
  <button class="ico" data-act="voice" aria-label="voice">🗣️</button>
@@ -16,7 +16,7 @@ function stopSpeech(){try{AU.pause()}catch(e){}try{if(canSpeak())speechSynthesis
 function renderHome(){S={screen:'home'};stopSpeech();setTheme();renderTop();
  const tile=s=>{const gr=(typeof GROUPS!=='undefined'&&GROUPS[s.id])||[s.id],sc=gr.reduce((n,x)=>n+subjStars(x),0),mx=gr.length*12;
   return `<button class="card" data-act="subj" data-id="${s.id}" style="--c:${s.c};--c2:${s.c2}"><div class="big">${s.icon}</div><h3>${tx(s.name)}</h3><div class="g">${tx(s.game)}</div><div class="pr"><span>⭐</span><span class="ltr">${sc} / ${mx}</span><span class="bar"><i style="width:${Math.round(sc/mx*100)}%"></i></span></div></button>`};
- app().innerHTML=heroPanel()+`<div class="grid">${SUBJ.map(tile).join('')}<button class="card" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
+ app().innerHTML=homeCard()+`<div class="grid g4">${visibleSubjects().map(tile).join('')}<button class="card" data-act="funhub" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🌈</div><h3>${L('استراحة الأبطال','Heroes’ Break')}</h3><div class="g">${L('ذاكرة الكروت وورشة التلوين','Memory cards & colouring studio')}</div><div class="pr"><span>🎨</span><span class="ltr">${PICS.filter(x=>totalStars()>=x.need).length} / ${PICS.length}</span><span class="bar"><i style="width:${Math.round(PICS.filter(x=>totalStars()>=x.need).length/PICS.length*100)}%"></i></span></div></button></div>
  <div class="note">${L('يُحفظ تقدّم عمّار تلقائيًّا على هذا الجهاز','Ammar’s progress is saved automatically on this device')}</div>`}
 
 function renderLevels(id){const s=ALLS.find(x=>x.id===id);S={screen:'levels',subj:id};stopSpeech();setTheme(s);renderTop();
@@ -118,6 +118,9 @@ const mkCode=()=>BK+btoa(unescape(encodeURIComponent(JSON.stringify({prog:state.
 function parentMenu(msg){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';
  m.innerHTML=`<div class="mbox pm"><h3>👨‍👩‍👦 ${L('ركن الأهل','Parent corner')}</h3>
  <button class="btn pri" data-act="report" style="width:100%;margin-top:8px">📊 ${L('تقرير للأهل: ماذا يحتاج أن نذاكر؟','Parent report: what to practise?')}</button>
+ <button class="btn" data-act="voice" style="width:100%;margin-top:8px">🗣️ ${L('اختيار صوت النطق','Choose the speaking voice')}</button>
+ <button class="btn" data-act="photo" style="width:100%;margin-top:8px">📷 ${L('صورة عمّار','Ammar’s photo')}</button>
+ <p class="pnote">${L('تبقى صورة عمّار على هذا الجهاز فقط ولا تدخل في رمز النسخة الاحتياطية.','Ammar’s photo stays on this device only and is not part of the backup code.')}</p>
  <div class="pms"><b>⭐ ${L('هدية نجوم لعمّار','Gift stars to Ammar')}</b><p>${L('المجموع الآن','Total now')}: <b class="ltr">⭐ ${totalStars()}</b> · ${L('منها هدايا','gifts')}: <b class="ltr">${state.bonus||0}</b></p>
  <div class="acts">${[1,3,5,10].map(n=>`<button class="btn sec" data-act="pstars" data-n="${n}">+${n} ⭐</button>`).join('')}<button class="btn" data-act="pstars" data-n="-5">−5</button></div></div>
  <div class="pms"><b>💾 ${L('نسخة احتياطية','Backup')}</b><p>${L('احفظ هذا الرمز في مكان آمن. إذا ضاع التقدّم الصقه هنا لاسترجاعه.','Keep this code somewhere safe. If progress is lost, paste it here to restore.')}</p>
@@ -203,6 +206,10 @@ document.addEventListener('click',e=>{unlockAudio();const t=e.target.closest('[d
   case 'rprint':window.print();break;
   case 'rclear':if(confirm(L('مسح بيانات التقرير؟ (النجوم لن تتأثر)','Clear the report data? (Stars are not affected)'))){state.stats={};save();renderReport()}break;
   case 'voice':voiceModal();break;
+  case 'photo':SFX.tap();pickPhotoFile();break;
+  case 'photosave':{if(!PH)break;if(applyPhotoDataUrl(photoCropToDataUrl(PH.img,PH.zoom,PH.cx,PH.cy))){SFX.ok();closePhotoEditor();rerender()}break}
+  case 'photoclear':SFX.tap();removeProfilePhoto();closePhotoEditor();rerender();break;
+  case 'photocancel':closePhotoEditor();break;
   case 'vtest':{const v=VL[t.dataset.p][+t.dataset.i];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.dataset.p==='en'?'Wood, metal, plastic, glass':'بَ، بِ، بُ');u.voice=v;u.lang=v.lang;u.rate=t.dataset.p==='en'?.85:.8;speechSynthesis.speak(u);break}
   case 'vpick':{const v=VL[t.dataset.p][+t.dataset.i];state.voices=state.voices||{};state.voices[t.dataset.p]=v.name;save();SFX.tap();voiceModal();break}
   case 'mclose':closeModal();break;
