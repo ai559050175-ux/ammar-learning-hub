@@ -298,3 +298,4 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .slcchip{background:linear-gradient(180deg,#fff,#e8f7ee);border:4px solid var(--c);border-radius:20px;padding:12px 20px;font-size:30px;font-weight:bold}
 .slcq{font-size:28px;font-weight:bold;margin-top:6px;text-align:left}
 .slcstars{display:flex;gap:10px;justify-content:center;margin-top:8px}.slcstar{font-size:34px;background:none;border:0;opacity:.3;cursor:pointer}.slcstar.on{opacity:1}
+.slcchip.sel{background:var(--c);color:#fff}button.slcchip{cursor:pointer;font-family:inherit}
