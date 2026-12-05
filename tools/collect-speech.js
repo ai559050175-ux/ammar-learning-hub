@@ -16,5 +16,6 @@ for (const id of subjects) for (let l = 1; l <= 4; l++) {
     for (const p of q.pairs || []) if (p.rev) { add(p.rev.n); String(p.rev.a || '').split(' + ').forEach(w => word.test(w) && add(w)); }
   }
 }
+for (const t of app.run('slcAllSpeech()')) add(t);
 for (const w of ['wood', 'metal', 'plastic', 'glass']) add(w);
 process.stdout.write(JSON.stringify([...texts].sort(), null, 0));

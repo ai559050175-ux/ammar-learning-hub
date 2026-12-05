@@ -291,3 +291,10 @@ svg.nl{width:100%;height:auto;display:block}.nlw{width:100%;max-width:480px;marg
 .csvg .cl{stroke:#27304d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pthumb .cr{stroke-width:5}
 .grid.g4 .card.wide{grid-column:1/-1;min-height:140px}
+/* SLC speaking practice */
+.slcrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:2px solid #eef1fb}.slcrow:last-child{border-bottom:0}
+.slctxt{font-size:26px;font-weight:bold;line-height:1.4;flex:1;text-align:left}
+.slcchips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:8px 0}
+.slcchip{background:linear-gradient(180deg,#fff,#e8f7ee);border:4px solid var(--c);border-radius:20px;padding:12px 20px;font-size:30px;font-weight:bold}
+.slcq{font-size:28px;font-weight:bold;margin-top:6px;text-align:left}
+.slcstars{display:flex;gap:10px;justify-content:center;margin-top:8px}.slcstar{font-size:34px;background:none;border:0;opacity:.3;cursor:pointer}.slcstar.on{opacity:1}
