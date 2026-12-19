@@ -11,7 +11,8 @@ function breakModal(){closeModal();const m=document.createElement('div');m.class
 function renderFunHub(){S={screen:'funhub'};stopSpeech();setTheme({c:'#1fb5a8',c2:'#0d7f87'});renderTop();
  app().innerHTML=`<div class="lvhead"><button class="btn mini" data-act="home">${L('→ رجوع','← Back')}</button><h2>🌈 ${L('استراحة الأبطال','Heroes’ Break')}</h2></div>
  <div class="grid"><button class="card" data-act="memmenu" style="--c:#1fb5a8;--c2:#0d7f87"><div class="big">🃏</div><h3>${L('ذاكرة الكروت','Memory cards')}</h3><div class="g">${L('دوّر على الأزواج المتشابهة','Find the matching pairs')}</div></button>
- <button class="card" data-act="color" style="--c:#ff7ab8;--c2:#d9438a"><div class="big">🎨</div><h3>${L('ورشة التلوين','Colouring Studio')}</h3><div class="g">${L('لوّن الصور الحرّة وأبطال عمّار','Colour free pictures & Ammar’s heroes')}</div></button></div>
+ <button class="card" data-act="color" style="--c:#ff7ab8;--c2:#d9438a"><div class="big">🎨</div><h3>${L('ورشة التلوين','Colouring Studio')}</h3><div class="g">${L('لوّن الصور الحرّة وأبطال عمّار','Colour free pictures & Ammar’s heroes')}</div></button>
+ <a class="card" href="maro/index.html" data-maro style="--c:#ff7a1a;--c2:#d9531a;text-decoration:none;color:#fff;display:block"><div class="big">🦊</div><h3>${L('العب مع مارو','Play with Maro')}</h3><div class="g">${L('لعبة الثعلب مارو: نُط واجمع النجوم','Maro the fox: jump and collect stars')}</div></a></div>
  <div class="note">${L('ألعاب للتسلية فقط، ولا تحتسب نجومًا. وسنذكّره بالراحة كل فترة 👀','Just for fun — no stars. We will remind him to rest his eyes 👀')}</div>`}
 
 /* ----- memory ----- */
